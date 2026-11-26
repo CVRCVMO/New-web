@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Términos y garantía · CVRCVMO Marketing</title>
-<meta name="description" content="Cómo funcionan la muestra gratis, los pagos, la garantía de devolución del anticipo y la entrega en CVRCVMO Marketing.">
-<meta name="theme-color" content="#F2F1EE">
+<title>Términos y garantía · CVRCVMO Creative Studio</title>
+<meta name="description" content="Cómo funcionan la muestra gratis, los pagos, la garantía de devolución del anticipo y la entrega en CVRCVMO Creative Studio.">
+<meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<meta property="og:title" content="Términos y garantía · CVRCVMO Marketing">
+<meta property="og:title" content="Términos y garantía · CVRCVMO Creative Studio">
 <meta property="og:description" content="Muestra gratis, 50/50, recibo de cada pago y anticipo reembolsable.">
 <meta property="og:image" content="https://cvrcvmo.github.io/New-web/img/og.jpg">
 <script>
@@ -36,7 +37,8 @@
   @font-face { font-family: 'Geist'; src: url('../fonts/geist.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
   @font-face { font-family: 'Geist Mono'; src: url('../fonts/geist-mono.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
   @font-face { font-family: 'Instrument Serif'; src: url('../fonts/instrument-serif-italic.woff2') format('woff2'); font-style: italic; font-display: swap; }
-  :root { color-scheme: light; --paper: #F2F1EE; --card: #FBFAF8; --ink: #0B0B0C; --stone: #5C5C61; --accent: #C2410C; --orange: #FF5A1F; --night: #0A0A0B; --line: rgba(11,11,12,0.12);
+  @font-face { font-family: 'Instrument Serif'; src: url('../fonts/instrument-serif.woff2') format('woff2'); font-style: normal; font-display: swap; }
+  :root { color-scheme: light; --paper: #F0EEE9; --card: #F7F6F2; --ink: #111111; --stone: #57564F; --accent: #57564F; --orange: #111111; --night: #111111; --line: rgba(17,17,17,0.14);
     --serif: "Instrument Serif", Georgia, serif; --sans: "Geist", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace; }
   * { box-sizing: border-box; }
   html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"] { display: none !important; }
@@ -46,19 +48,20 @@
   .bar { position: sticky; top: 0; z-index: 2; padding: 12px 12px 0; }
   .bar .in { max-width: 880px; margin: 0 auto; padding: 0 12px 0 20px; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 999px; background: rgba(10,10,11,.86); color: #EDECE8; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   .bar a { text-decoration: none; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.22em; }
-  .brand::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 14px 2px rgba(255,90,31,.6); }
+  .brand { display: flex; align-items: center; gap: 12px; color: #F0EEE9; }
+  .brand svg { width: 86px; height: auto; display: block; }
+  .brand span { font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; opacity: .6; }
   .bar nav { display: flex; gap: 14px; align-items: center; font-size: 0.9rem; }
   .pill { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; border: 1px solid rgba(237,236,232,.3); border-radius: 999px; padding: 6px 11px; }
   main { max-width: 820px; margin: 0 auto; padding: 72px max(20px, env(safe-area-inset-left, 0px)) 100px; }
   .label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
-  h1 { font-weight: 600; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: .95; letter-spacing: -0.045em; margin: 16px 0 20px; }
+  h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(3rem, 9vw, 5.4rem); line-height: .92; letter-spacing: -0.02em; margin: 16px 0 20px; }
   .lead { color: var(--stone); font-size: 1.1rem; max-width: 60ch; margin: 0; }
   .summary { margin: 44px 0 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .summary div { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; box-shadow: inset 0 1px 0 #fff; }
   .summary b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.6rem; line-height: 1.05; margin-bottom: 6px; }
   .summary span { color: var(--stone); font-size: 0.95rem; }
-  h2 { font-weight: 500; font-size: 1.7rem; letter-spacing: -0.03em; line-height: 1.1; margin: 56px 0 12px; display: flex; gap: 14px; align-items: baseline; }
+  h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2rem; letter-spacing: -0.01em; line-height: 1.1; margin: 56px 0 12px; display: flex; gap: 14px; align-items: baseline; }
   h2 .n { font-family: var(--mono); font-size: 0.76rem; letter-spacing: .08em; color: var(--accent); }
   p, li { color: #2c2b2a; }
   ul { padding-left: 1.1em; margin: 10px 0; }
@@ -67,7 +70,7 @@
   .alert { margin-top: 18px; border-left: 2px solid var(--orange); background: var(--card); padding: 16px 18px; border-radius: 0 16px 16px 0; }
   footer { border-top: 1px solid var(--line); margin-top: 70px; padding-top: 22px; color: var(--stone); font-size: 0.88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
   .wa { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: var(--night); color: #fff; text-decoration: none; border-radius: 999px; padding: 16px 26px; font-weight: 500; transition: box-shadow .4s; }
-  .wa:hover { box-shadow: 0 16px 44px -16px rgba(255,90,31,.7); }
+  .wa:hover { box-shadow: 0 16px 44px -16px rgba(17,17,17,.5); }
   @media (max-width: 600px) { .summary { grid-template-columns: minmax(0, 1fr); } .bar nav .home { display: none; } }
   @media print { .bar, .wa { display: none; } body { background: #fff; } }
 </style>
@@ -75,7 +78,7 @@
 <body>
 <header class="bar">
   <div class="in">
-    <a class="brand" href="../index.html">CVRCVMO</a>
+    <a class="brand" href="../index.html" aria-label="CVRCVMO Creative Studio"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="-10.0 -10.0 480.0 120.0" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true" focusable="false"><path d="M22.00 0.00A67.82 67.82 0 0 0 22.00 100.00" stroke-width="10"/><path d="M22.00 0.00A67.82 67.82 0 0 1 38.82 24.00" stroke-width="3.4"/><path d="M38.82 76.00A67.82 67.82 0 0 1 22.00 100.00" stroke-width="3.4"/><path d="M66.00 0L89.00 100.0" stroke-width="10"/><path d="M89.00 100.0L112.00 0" stroke-width="3.4"/><path d="M139.00 0V100.0" stroke-width="10"/><path d="M139.00 1.70Q166.76 0 170.12 27Q166.76 54 139.00 53" stroke-width="3.4"/><path d="M149.12 53L176.00 100.0" stroke-width="10"/><path d="M220.00 0.00A67.82 67.82 0 0 0 220.00 100.00" stroke-width="10"/><path d="M220.00 0.00A67.82 67.82 0 0 1 236.82 24.00" stroke-width="3.4"/><path d="M236.82 76.00A67.82 67.82 0 0 1 220.00 100.00" stroke-width="3.4"/><path d="M264.00 0L287.00 100.0" stroke-width="10"/><path d="M287.00 100.0L310.00 0" stroke-width="3.4"/><path d="M337.00 100.0V30" stroke-width="10"/><path d="M389.00 100.0V30" stroke-width="10"/><path d="M337.00 30.00A24.70 24.70 0 0 1 350.00 8.25A24.70 24.70 0 0 1 363.00 30.00" stroke-width="3.4"/><path d="M363.00 30.00A24.70 24.70 0 0 1 376.00 8.25A24.70 24.70 0 0 1 389.00 30.00" stroke-width="3.4"/><path d="M363.00 30V100.0" stroke-width="3.4"/><path d="M438.00 0.00A67.82 67.82 0 0 0 438.00 100.00" stroke-width="10"/><path d="M438.00 0.00A67.82 67.82 0 0 1 438.00 100.00" stroke-width="3.4"/></svg><span>Creative Studio</span></a>
     <nav>
       <a class="home" href="../index.html" lang="es">Volver al inicio</a><a class="home" href="../index.html?lang=en" lang="en">Back to home</a>
       <a class="pill" href="?lang=en" lang="es">EN</a><a class="pill" href="?lang=es" lang="en">ES</a>
@@ -98,7 +101,7 @@
     </div>
 
     <h2><span class="n">01</span>Quiénes somos</h2>
-    <p>CVRCVMO Marketing es el estudio creativo de Diego Cárcamo, con base en Playa del Carmen, Quintana Roo. Hacemos videos animados, diseño de marca y páginas web. Nuestros únicos canales oficiales son el WhatsApp 984 318 2480, Instagram @cvrcvmo.mk y TikTok @cvrcvmo.mk.</p>
+    <p>CVRCVMO Creative Studio es el estudio creativo de Diego Cárcamo, con base en Playa del Carmen, Quintana Roo. Hacemos videos animados, diseño de marca y páginas web. Nuestros únicos canales oficiales son el WhatsApp 984 318 2480, Instagram @cvrcvmo.mk y TikTok @cvrcvmo.mk.</p>
 
     <h2><span class="n">02</span>Muestra gratis</h2>
     <p>Antes de cualquier pago le enviamos una muestra hecha para su negocio: una imagen del estilo o un boceto corto, con marca de agua. No tiene costo ni compromiso. La muestra sirve para que decida; no puede usarse en sus redes o anuncios sin contratar el proyecto.</p>
@@ -159,7 +162,7 @@
     </div>
 
     <h2><span class="n">01</span>Who we are</h2>
-    <p>CVRCVMO Marketing is Diego Cárcamo's creative studio, based in Playa del Carmen, Quintana Roo, Mexico. We make animated videos, brand design and websites. Our only official channels are WhatsApp +52 984 318 2480, Instagram @cvrcvmo.mk and TikTok @cvrcvmo.mk.</p>
+    <p>CVRCVMO Creative Studio is Diego Cárcamo's creative studio, based in Playa del Carmen, Quintana Roo, Mexico. We make animated videos, brand design and websites. Our only official channels are WhatsApp +52 984 318 2480, Instagram @cvrcvmo.mk and TikTok @cvrcvmo.mk.</p>
 
     <h2><span class="n">02</span>Free sample</h2>
     <p>Before any payment we send you a sample made for your business: a style image or a short draft, watermarked. It's free and there's no commitment. The sample is there to help you decide; it can't be used on your social media or ads unless you hire the project.</p>
@@ -206,7 +209,7 @@
     <a class="wa" href="https://wa.me/529843182480?text=Hi%20Diego%2C%20I%20read%20your%20terms%20and%20I%20have%20a%20question." target="_blank" rel="noopener">Questions? Message us on WhatsApp</a>
   </article>
 
-  <footer><span>© 2026 CVRCVMO Marketing · Diego Cárcamo · Playa del Carmen</span><a href="../index.html" lang="es">← Volver al inicio</a><a href="../index.html?lang=en" lang="en">← Back to home</a></footer>
+  <footer><span>© 2026 CVRCVMO Creative Studio · Diego Cárcamo · Playa del Carmen</span><a href="../index.html" lang="es">← Volver al inicio</a><a href="../index.html?lang=en" lang="en">← Back to home</a></footer>
 </main>
 </body>
 </html>
