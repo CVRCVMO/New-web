@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="es" class="i18n-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-en="CVRCVMO Marketing · Video, design &amp; websites · Playa del Carmen">CVRCVMO Marketing · Video, diseño y páginas web · Playa del Carmen</title>
+<meta name="description" content="Estudio creativo en Playa del Carmen: video de producto, reels, logo animado, diseño de marca y páginas web. Vea una muestra gratis antes de pagar y, si la primera versión no cumple lo acordado, le devolvemos su anticipo." data-en-content="Creative studio in Playa del Carmen: product video, reels, animated logos, brand design and websites. See a free sample before you pay, and if the first version doesn't match what we agreed, we refund your deposit.">
+<meta name="theme-color" content="#F2F1EE">
+<!-- URL final: cámbiela aquí, en og:url, og:image y en el JSON-LD (ver README.md) -->
+<link rel="canonical" href="https://cvrcvmo.github.io/New-web/">
+<link rel="alternate" hreflang="es" href="https://cvrcvmo.github.io/New-web/?lang=es">
+<link rel="alternate" hreflang="en" href="https://cvrcvmo.github.io/New-web/?lang=en">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CVRCVMO Marketing">
+<meta property="og:title" content="CVRCVMO Marketing · Video, diseño y páginas web">
+<meta property="og:description" content="Vea una muestra gratis para su negocio antes de pagar. Playa del Carmen y todo México.">
+<meta property="og:url" content="https://cvrcvmo.github.io/New-web/">
+<meta property="og:image" content="https://cvrcvmo.github.io/New-web/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "CVRCVMO Marketing",
+  "description": "Video animado, diseño de marca y páginas web para negocios.",
+  "url": "https://cvrcvmo.github.io/New-web/",
+  "image": "https://cvrcvmo.github.io/New-web/img/og.jpg",
+  "logo": "https://cvrcvmo.github.io/New-web/img/icon-512.png",
+  "telephone": "+52 984 318 2480",
+  "priceRange": "$$",
+  "currenciesAccepted": "MXN",
+  "address": {"@type": "PostalAddress", "addressLocality": "Playa del Carmen", "addressRegion": "Quintana Roo", "addressCountry": "MX"},
+  "areaServed": ["Playa del Carmen", "Riviera Maya", "Cancún", "Tulum", "México"],
+  "founder": {"@type": "Person", "name": "Diego Cárcamo"},
+  "sameAs": ["https://instagram.com/cvrcvmo.mk", "https://www.tiktok.com/@cvrcvmo.mk"]
+}
+</script>
+<script>
+  // Idioma: ?lang=en|es > preferencia guardada > idioma del navegador (inglés solo si no tiene español).
+  (function () {
+    var l = 'es';
+    try {
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'es') { l = q; try { localStorage.setItem('lang', q); } catch (e) {} }
+      else {
+        var s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+        if (s === 'en' || s === 'es') l = s;
+        else {
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          var hasEs = langs.some(function (x) { return /^es\b/i.test(x); });
+          if (!hasEs && /^en\b/i.test(langs[0] || '')) l = 'en';
+        }
+      }
+    } catch (e) {}
+    window.LANG = l;
+    var h = document.documentElement;
+    h.lang = l; h.classList.add('js');
+    if (l !== 'en') h.classList.remove('i18n-pending');
+  })();
+</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#inicio" data-en="Skip to content">Saltar al contenido</a>
+<canvas id="cromo" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio" aria-label="CVRCVMO Marketing, inicio" data-en-aria="CVRCVMO Marketing, home">
+      <img src="img/simbolo-64.webp" alt="" width="28" height="28">
+      <span class="brand-word">CVRCVMO</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Secciones" data-en-aria="Sections">
+      <a href="#trabajos" data-en="Work">Trabajos</a>
+      <a href="#servicios" data-en="Services">Servicios</a>
+      <a href="#paquetes" data-en="Packages">Paquetes</a>
+      <a href="#garantia" data-en="Guarantee">Garantía</a>
+      <a href="#nosotros" data-en="Studio">Estudio</a>
+      <a href="#contacto" data-en="Contact">Contacto</a>
+      <div class="nav-foot">
+        <a class="btn btn-solid" data-wa="hola" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="Message on WhatsApp">Escribir por WhatsApp</span></a>
+        <span class="mono">Playa del Carmen · @cvrcvmo.mk</span>
+      </div>
+    </nav>
+    <div class="top-tools">
+      <a class="lang" href="?lang=en" data-en-href="?lang=es" data-en="ES" lang="en" aria-label="Read in English" data-en-aria="Leer en español">EN</a>
+      <a class="btn btn-pill magnet" data-wa="hola" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span data-en="Let's talk">Hablemos</span></a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" data-en-aria="Open menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============ PORTADA ============ -->
+  <section class="hero" data-theme="light" id="portada" aria-labelledby="hero-title">
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="layer hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow intro-in" style="--d:.15s"><span class="tick" aria-hidden="true"></span><span data-en="Creative studio · Playa del Carmen">Estudio creativo · Playa del Carmen</span></p>
+        <h1 id="hero-title" class="display split" data-en="Video, design and websites <em>as good as what you sell.</em>">Video, diseño y páginas web <em>a la altura de lo que vende.</em></h1>
+        <p class="lead intro-in" style="--d:.9s" data-en="See a sample made for your business <b>before you pay</b>. And if the first version doesn't match what we agreed, we refund your deposit.">Vea una muestra hecha para su negocio <b>antes de pagar</b>. Y si la primera versión no cumple lo acordado, le devolvemos su anticipo.</p>
+        <div class="cta-row intro-in" style="--d:1.05s">
+          <a class="btn btn-solid magnet" data-wa="muestra" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="Get a free sample">Pedir muestra gratis</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-ghost magnet" href="#servicios"><span data-en="See pricing">Ver precios</span></a>
+        </div>
+        <p class="promo intro-in" id="promo" hidden style="--d:1.2s"><span class="promo-dot" aria-hidden="true"></span><b>−20%</b> <span data-en="launch offer on every service · until November 30">de lanzamiento en todos los servicios · hasta el 30 de noviembre</span></p>
+      </div>
+      <div class="hero-stage">
+        <button class="cromo-slot hero-slot" type="button" data-cromo="c" data-cromo-hero aria-label="Logo de CVRCVMO en cromo líquido. Tóquelo para transformarlo." data-en-aria="CVRCVMO logo in liquid chrome. Tap it to transform it.">
+          <img class="cromo-fallback" src="img/logo-cromo.webp" alt="" width="600" height="720">
+        </button>
+        <span class="stage-note mono intro-in" style="--d:2.6s" aria-hidden="true" data-en="Tap the logo">Toque el logo</span>
+      </div>
+    </div>
+    <ul class="layer trust" aria-label="Garantías" data-en-aria="Guarantees">
+      <li class="intro-in" style="--d:1.3s"><span class="mono">01</span><span data-en="Free sample before you pay">Muestra gratis antes de pagar</span></li>
+      <li class="intro-in" style="--d:1.38s"><span class="mono">02</span><span data-en="100% refundable deposit">Anticipo 100% reembolsable</span></li>
+      <li class="intro-in" style="--d:1.46s"><span class="mono">03</span><span data-en="First version in 24–72 h">Primera versión en 24–72 h</span></li>
+      <li class="intro-in" style="--d:1.54s"><span class="mono">04</span><span data-en="Written quote and receipts">Cotización por escrito y recibos</span></li>
+    </ul>
+    <a class="layer scroll-cue intro-in" style="--d:1.8s" href="#estudio" aria-label="Bajar" data-en-aria="Scroll down"><span class="mono" data-en="Scroll">Desplácese</span><i aria-hidden="true"></i></a>
+  </section>
+
+  <!-- ============ MANIFIESTO (las luces bajan) ============ -->
+  <section class="manifesto dark window" data-theme="dark" id="estudio" aria-label="El estudio" data-en-aria="The studio">
+    <div class="layer manifesto-grid">
+      <div>
+        <p class="label"><span data-en="The studio">El estudio</span></p>
+        <p class="statement" id="statement" data-en="When a business grows, its image gets left behind. We bring it up to the level of what it sells: <em>video, branding and websites</em> made to measure, with a free sample before you pay a single peso.">Cuando un negocio crece, su imagen se queda atrás. Nosotros la ponemos a la altura de lo que vende: <em>video, marca y páginas web</em> hechos a la medida, con una muestra gratis antes de que pague un peso.</p>
+      </div>
+      <div class="manifesto-stage"><div class="cromo-slot" data-cromo="ring" aria-hidden="true"></div></div>
+    </div>
+    <nav class="layer chapters" aria-label="Servicios" data-en-aria="Services">
+      <a href="#video" class="chapter rise"><span class="mono">01</span><b data-en="Video &amp; motion graphics">Video y motion graphics</b><small data-en="Product video, trending reels, explainers, animated logo">Video de producto, reels, videos informativos, logo animado</small></a>
+      <a href="#diseno" class="chapter rise"><span class="mono">02</span><b data-en="Design &amp; brand identity">Diseño e identidad de marca</b><small data-en="Logo, brand kit, carousels, mockups">Logo, kit de marca, carruseles, mockups</small></a>
+      <a href="#web" class="chapter rise"><span class="mono">03</span><b data-en="Websites">Páginas web</b><small data-en="Mobile-first sites with a WhatsApp button">Sitios adaptados a celular con botón de WhatsApp</small></a>
+    </nav>
+  </section>
+
+  <!-- ============ TRABAJOS ============ -->
+  <section class="work dark" data-theme="dark" id="trabajos" aria-labelledby="work-title">
+    <div class="layer wrap head">
+      <div>
+        <p class="label"><span class="idx">01</span><span data-en="Work">Trabajos</span></p>
+        <h2 id="work-title" class="display-2 split" data-en="Recent <em>work</em>">Proyectos <em>recientes</em></h2>
+      </div>
+      <p class="head-p rise" data-en="Real work for our client Hustlers Ambition, plus sample pieces made for fictional brands (AURUM, NOVA, Maison Véra and Halo) so you can see the level of each service.">Trabajos reales para nuestro cliente Hustlers Ambition y piezas de muestra hechas para marcas ficticias (AURUM, NOVA, Maison Véra y Halo), para que vea el nivel de cada servicio.</p>
+    </div>
+
+    <div class="films" id="films">
+      <div class="films-pin">
+        <div class="films-track" id="filmsTrack">
+          <button class="film" type="button" data-video="video/reel-2pac.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/reel-estampado.webp" data-src="video/reel-2pac.mp4"></video></span><span class="film-cap"><b data-en="Trending reel">Reel de tendencia</b><span>Hustlers Ambition <i class="tag real" data-en="Client">Cliente</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-aurum-logo-animado.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-aurum-logo-animado.webp" data-src="video/ej-aurum-logo-animado.mp4"></video></span><span class="film-cap"><b data-en="Animated logo">Logo animado</b><span>AURUM <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film" type="button" data-video="video/info.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/info-pedido.webp" data-src="video/info.mp4"></video></span><span class="film-cap"><b data-en="Explainer video">Video informativo</b><span>Hustlers Ambition <i class="tag real" data-en="Client">Cliente</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-nova-reel.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-nova-reel.webp" data-src="video/ej-nova-reel.mp4"></video></span><span class="film-cap"><b data-en="Trending reel">Reel de tendencia</b><span>NOVA <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-vera-producto.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-vera-producto.webp" data-src="video/ej-vera-producto.mp4"></video></span><span class="film-cap"><b data-en="Product video">Video de producto</b><span>Maison Véra <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film film-wide" type="button" data-video="video/promo.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/promo-producto.webp" data-src="video/promo.mp4"></video></span><span class="film-cap"><b data-en="Brand promo">Promo de marca</b><span>Hustlers Ambition <i class="tag real" data-en="Client">Cliente</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-vera-diseno-logo.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-vera-diseno-logo.webp" data-src="video/ej-vera-diseno-logo.mp4"></video></span><span class="film-cap"><b data-en="Logo design">Diseño de logo</b><span>Maison Véra <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-halo-informativo.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-halo-informativo.webp" data-src="video/ej-halo-informativo.mp4"></video></span><span class="film-cap"><b data-en="Explainer video">Video informativo</b><span>Halo <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-vera-mockup.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-vera-mockup.webp" data-src="video/ej-vera-mockup.mp4"></video></span><span class="film-cap"><b data-en="Product mockup">Mockup de producto</b><span>Maison Véra <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-vera-kit-de-marca.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-vera-kit-de-marca.webp" data-src="video/ej-vera-kit-de-marca.mp4"></video></span><span class="film-cap"><b data-en="Brand kit">Kit de marca</b><span>Maison Véra <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+          <button class="film" type="button" data-video="video/ej-halo-carrusel.mp4"><span class="film-media"><video muted loop playsinline preload="none" poster="img/ej-halo-carrusel.webp" data-src="video/ej-halo-carrusel.mp4"></video></span><span class="film-cap"><b data-en="Info carousel">Carrusel informativo</b><span>Halo <i class="tag" data-en="Sample">Muestra</i></span></span></button>
+        </div>
+        <div class="films-foot wrap">
+          <span class="mono" data-en="Tap a piece to watch it with sound">Toque un trabajo para verlo con sonido</span>
+          <span class="films-count mono" aria-hidden="true"><b id="filmsNow">01</b> / 11</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Caso real -->
+    <article class="layer wrap case">
+      <div class="case-copy rise">
+        <p class="label"><span data-en="Client case">Caso real</span></p>
+        <h3 class="display-3">Hustlers Ambition</h3>
+        <p data-en="Streetwear brand from Mexico City that sells through Instagram and its online store. They needed to present their collection and explain how to order and how shipping works, without answering the same question in every message. We worked 100% remotely.">Marca de ropa streetwear de la Ciudad de México que vende por Instagram y su tienda en línea. Necesitaba presentar su colección y explicar cómo pedir y cómo funcionan los envíos, sin responder lo mismo en cada mensaje. Trabajamos 100% a distancia.</p>
+        <ul class="ticks">
+          <li data-en="Trending reel with music player and product reveal">Reel de tendencia con reproductor de música y revelación de producto</li>
+          <li data-en="Explainer video: how to order, shipping and sizes">Video informativo: cómo pedir, envíos y tallas</li>
+          <li data-en="Brand promo with their covers and prices">Promo de marca con sus portadas y precios</li>
+          <li data-en="Interactive 3D ad that moves when you tilt your phone">Anuncio 3D interactivo que se mueve al inclinar el celular</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-light magnet" href="ejemplo-3d/index.html"><span data-en="Open the 3D ad">Abrir el anuncio 3D</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-ghost magnet" href="https://instagram.com/hustlers_ambition96" target="_blank" rel="noopener"><span data-en="Their Instagram">Ver su Instagram</span></a>
+        </div>
+      </div>
+      <figure class="case-media rise tilt">
+        <img src="img/promo-portadas.webp" alt="Promo de Hustlers Ambition hecha por CVRCVMO Marketing" data-en-alt="Hustlers Ambition promo made by CVRCVMO Marketing" width="960" height="540" loading="lazy" decoding="async">
+        <figcaption class="mono"><span>HUSTLERS AMBITION</span><span data-en="CDMX · remote">CDMX · a distancia</span></figcaption>
+      </figure>
+    </article>
+
+    <!-- Antes y después -->
+    <div class="layer wrap ba-wrap" id="antes">
+      <div class="head">
+        <div>
+          <p class="label"><span data-en="Before &amp; after">Antes y después</span></p>
+          <h3 class="display-3 split" data-en="Same café, <em>another level.</em>">El mismo café, <em>otro nivel.</em></h3>
+        </div>
+        <p class="head-p rise" data-en="This is how we would redesign a café in Playa del Carmen. Drag the line to compare. (Café Marea is a sample brand.)">Así rediseñaríamos un café de Playa del Carmen. Arrastre la línea para comparar. (Café Marea es una marca de muestra.)</p>
+      </div>
+      <div class="ba rise" id="ba">
+        <img class="ba-img" src="img/cafe-marea-despues.webp" alt="Después: logo Marea con una ola, en arena y azul Caribe" data-en-alt="After: Marea logo with a wave, in sand and Caribbean blue" width="1600" height="1000" loading="lazy" decoding="async">
+        <div class="ba-before" id="baBefore"><img class="ba-img" src="img/cafe-marea-antes.webp" alt="Antes: logo Cafe Marea con letras de colores y una taza" data-en-alt="Before: Cafe Marea logo with colorful letters and a cup" width="1600" height="1000" loading="lazy" decoding="async"></div>
+        <div class="ba-line" id="baLine" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+        <span class="ba-tag l mono" data-en="Before">Antes</span><span class="ba-tag r mono" data-en="After">Después</span>
+        <input class="sr" type="range" id="baRange" min="0" max="100" value="50" aria-label="Comparar antes y después" data-en-aria="Compare before and after">
+      </div>
+      <div class="ba-notes">
+        <div class="rise"><b class="mono" data-en="Before">Antes</b><p data-en="Three fonts fighting each other, colors that say nothing about the place, unreadable when small.">Tres tipografías peleando, colores que no dicen nada del lugar e ilegible en chico.</p></div>
+        <div class="rise"><b class="mono" data-en="After">Después</b><p data-en="One elegant font, Caribbean colors and a symbol that works even on a cup or a profile picture.">Una sola tipografía elegante, colores del Caribe y un símbolo que funciona hasta en un vaso o en la foto de perfil.</p></div>
+        <a class="btn btn-light magnet rise" data-wa="marca" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="See how my brand would look">Ver cómo se vería mi marca</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICIOS ============ -->
+  <section class="services sheet" data-theme="light" id="servicios" aria-labelledby="svc-title">
+    <div class="layer wrap head">
+      <div>
+        <p class="label"><span class="idx">02</span><span data-en="Services">Servicios</span></p>
+        <h2 id="svc-title" class="display-2 split" data-en="Services <em>&amp; pricing</em>">Servicios <em>y precios</em></h2>
+      </div>
+      <div class="head-p rise">
+        <p data-en="Clear prices in Mexican pesos (MXN), no fine print. Every project includes 2 rounds of changes and high-quality final files.">Precios claros en pesos mexicanos, sin letras chiquitas. Cada proyecto incluye 2 rondas de cambios y archivos finales en alta calidad.</p>
+        <p class="promo-note" data-promo hidden><span class="promo-dot" aria-hidden="true"></span><span data-en="Launch prices until November 30. New prices from December 1 are shown under each price.">Precios de lanzamiento hasta el 30 de noviembre. Debajo de cada precio verá la tarifa desde el 1 de diciembre.</span></p>
+      </div>
+    </div>
+
+    <div class="layer wrap chapter-block" id="video">
+      <div class="chapter-visual">
+        <div class="chapter-sticky">
+          <div class="cromo-slot" data-cromo="play" aria-hidden="true"></div>
+          <p class="chapter-k mono"><span>01</span><span>Video · MP4 1080p</span></p>
+          <h3 class="chapter-t" data-en="Video &amp; <em>motion graphics</em>">Video y <em>motion graphics</em></h3>
+        </div>
+      </div>
+      <div class="svc-list">
+        <article class="svc rise">
+          <span class="svc-n mono">V.01</span>
+          <div class="svc-main"><h4 data-en="Product video">Video de producto</h4><p data-en="Your product with your logo, colors and price, animated to announce launches and promotions.">Su producto con su logo, colores y precio, animado para anunciar lanzamientos y promociones.</p></div>
+          <p class="svc-spec mono" data-en="10–15 s<br>Vertical or horizontal<br>24–48 h">10–15 s<br>Vertical u horizontal<br>24–48 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="590" data-launch="325" data-note>$590</b></div>
+          <a class="svc-ask" data-wa-svc="Video de producto" data-en-svc="Product video" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir video de producto por WhatsApp" data-en-aria="Ask for a product video on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <article class="svc rise">
+          <span class="svc-n mono">V.02</span>
+          <div class="svc-main"><h4 data-en="Trending reel">Reel de tendencia</h4><p data-en="Formats that are working on Reels and TikTok right now: music player, kinetic type, 3D and product reveal.">Los formatos que están funcionando en Reels y TikTok: reproductor de música, tipografía en movimiento, 3D y revelación de producto.</p></div>
+          <p class="svc-spec mono">15–25 s<br>1080 × 1920<br>48–72 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="890" data-launch="510" data-note>$890</b></div>
+          <a class="svc-ask" data-wa-svc="Reel de tendencia" data-en-svc="Trending reel" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir reel de tendencia por WhatsApp" data-en-aria="Ask for a trending reel on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <article class="svc rise">
+          <span class="svc-n mono">V.03</span>
+          <div class="svc-main"><h4 data-en="Explainer video">Video informativo</h4><p data-en="Menu, how to order, shipping, opening hours or prices, explained clearly and animated. Available in Spanish and English.">Menú, cómo pedir, envíos, horarios o precios, explicado claro y animado. Disponible en español e inglés.</p></div>
+          <p class="svc-spec mono">40–90 s<br>1080 × 1920<br>72 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="790" data-launch="460" data-note>$790</b></div>
+          <a class="svc-ask" data-wa-svc="Video informativo" data-en-svc="Explainer video" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir video informativo por WhatsApp" data-en-aria="Ask for an explainer video on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <article class="svc rise">
+          <span class="svc-n mono">V.04</span>
+          <div class="svc-main"><h4 data-en="Animated logo">Logo animado</h4><p data-en="The intro and outro of your videos with your logo in motion and a 3D finish, for a consistent, recognizable brand.">La apertura y el cierre de sus videos con su logo en movimiento y acabado 3D, para que su marca se reconozca en todo lo que publica.</p></div>
+          <p class="svc-spec mono" data-en="3–5 s<br>Transparent background<br>24 h">3–5 s<br>Fondo transparente<br>24 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="490" data-launch="290" data-note>$490</b></div>
+          <a class="svc-ask" data-wa-svc="Logo animado" data-en-svc="Animated logo" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir logo animado por WhatsApp" data-en-aria="Ask for an animated logo on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+      </div>
+    </div>
+
+    <div class="layer wrap chapter-block" id="diseno">
+      <div class="chapter-visual">
+        <div class="chapter-sticky">
+          <div class="cromo-slot" data-cromo="spiral" aria-hidden="true"></div>
+          <p class="chapter-k mono"><span>02</span><span data-en="Design · PNG · SVG">Diseño · PNG · SVG</span></p>
+          <h3 class="chapter-t" data-en="Design &amp; <em>brand identity</em>">Diseño e <em>identidad de marca</em></h3>
+        </div>
+      </div>
+      <div class="svc-list">
+        <article class="svc rise">
+          <span class="svc-n mono">D.01</span>
+          <div class="svc-main"><h4 data-en="Logo design">Diseño de logo</h4><p data-en="Custom identity: wordmark and symbol, versions for light and dark backgrounds, ready for social media, print and packaging.">Identidad a la medida: logotipo y símbolo, versiones para fondo claro y oscuro, listos para redes, impresión y empaque.</p></div>
+          <p class="svc-spec mono" data-en="Logo + symbol<br>2 proposals<br>48 h">Logo + símbolo<br>2 propuestas<br>48 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="1290" data-launch="480" data-note>$1,290</b></div>
+          <a class="svc-ask" data-wa-svc="Diseño de logo" data-en-svc="Logo design" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir diseño de logo por WhatsApp" data-en-aria="Ask for a logo design on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <article class="svc rise">
+          <span class="svc-n mono">D.02</span>
+          <div class="svc-main"><h4 data-en="Brand kit">Kit de marca</h4><p data-en="Color palette, fonts and usage guide so your brand looks the same everywhere.">Paleta de colores, tipografías y guía de uso para que su marca se vea igual en todos lados.</p></div>
+          <p class="svc-spec mono" data-en="Palette + fonts + guide<br>48 h">Paleta + tipografías + guía<br>48 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="690" data-launch="290" data-note>$690</b></div>
+          <a class="svc-ask" data-wa-svc="Kit de marca" data-en-svc="Brand kit" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir kit de marca por WhatsApp" data-en-aria="Ask for a brand kit on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <article class="svc rise">
+          <span class="svc-n mono">D.03</span>
+          <div class="svc-main"><h4 data-en="Info carousel">Carrusel informativo</h4><p data-en="Up to 6 images: how to order, shipping, sizes, menu or FAQ.">Hasta 6 imágenes: cómo pedir, envíos, tallas, menú o preguntas frecuentes.</p></div>
+          <p class="svc-spec mono" data-en="6 images<br>1080 × 1350<br>48 h">6 imágenes<br>1080 × 1350<br>48 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="450" data-launch="255" data-note>$450</b></div>
+          <a class="svc-ask" data-wa-svc="Carrusel informativo" data-en-svc="Info carousel" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir carrusel informativo por WhatsApp" data-en-aria="Ask for an info carousel on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <article class="svc rise">
+          <span class="svc-n mono">D.04</span>
+          <div class="svc-main"><h4 data-en="Product mockup">Mockup de producto</h4><p data-en="Your design applied to the product or garment, so you can sell it before producing it.">Su diseño aplicado al producto o la prenda, para venderlo antes de producirlo.</p></div>
+          <p class="svc-spec mono"><span data-en="3 for">3 por</span> <span class="num" data-p="490" data-launch="300">$490</span><br>24 h</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="190" data-launch="120" data-note>$190</b></div>
+          <a class="svc-ask" data-wa-svc="Mockup de producto" data-en-svc="Product mockup" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir mockup de producto por WhatsApp" data-en-aria="Ask for a product mockup on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+      </div>
+    </div>
+
+    <div class="layer wrap chapter-block" id="web">
+      <div class="chapter-visual">
+        <div class="chapter-sticky">
+          <div class="cromo-slot" data-cromo="phone" aria-hidden="true"></div>
+          <p class="chapter-k mono"><span>03</span><span data-en="Web · Sites for your brand">Web · Páginas para su marca</span></p>
+          <h3 class="chapter-t" data-en="Websites, <em>mobile first</em>">Páginas web, <em>primero en celular</em></h3>
+        </div>
+      </div>
+      <div class="svc-list">
+        <article class="svc svc-wide rise">
+          <span class="svc-n mono">W.01</span>
+          <div class="svc-main"><h4 data-en="Website">Página web</h4><p data-en="Professional mobile-first site: home, catalog or services, gallery, location and a direct WhatsApp button. Publishing included; if you have your own domain, we connect it.">Sitio profesional adaptado a celular: inicio, catálogo o servicios, galería, ubicación y botón directo a WhatsApp. Publicación incluida; si tiene dominio propio, lo conectamos.</p></div>
+          <p class="svc-spec mono" data-en="Up to 5 sections<br>Publishing included<br>5–7 days">Hasta 5 secciones<br>Publicación incluida<br>5–7 días</p>
+          <div class="svc-price"><small data-en="From">Desde</small><b class="num" data-p="4500" data-launch="2400" data-note>$4,500</b></div>
+          <a class="svc-ask" data-wa-svc="Página web" data-en-svc="Website" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Pedir página web por WhatsApp" data-en-aria="Ask for a website on WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M6 4h6v6"/></svg></a>
+        </article>
+        <ul class="web-points rise">
+          <li data-en="Home, catalog or services, gallery and location">Inicio, catálogo o servicios, galería y ubicación</li>
+          <li data-en="Direct WhatsApp button">Botón directo a WhatsApp</li>
+          <li data-en="Publishing included · your own domain connected">Publicación incluida · su dominio propio, conectado</li>
+          <li data-en="The site belongs to your business, with all the files">La página queda a nombre de su negocio, con todos los archivos</li>
+        </ul>
+        <p class="svc-note rise" data-en="“From” prices vary with length and complexity. Your written quote always shows the final price before you pay anything.">Los precios “desde” varían según duración y complejidad. Su cotización por escrito siempre muestra el precio final antes de que pague algo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAQUETES ============ -->
+  <section class="packs-sec" data-theme="light" id="paquetes" aria-labelledby="packs-title">
+    <div class="layer wrap head">
+      <div>
+        <p class="label"><span class="idx">03</span><span data-en="Packages">Paquetes</span></p>
+        <h2 id="packs-title" class="display-2 split" data-en="House <em>packages</em>">Paquetes <em>de la casa</em></h2>
+      </div>
+      <p class="head-p rise" data-en="Bundles designed for each stage of a business, cheaper than buying each piece separately.">Combinaciones pensadas para cada etapa del negocio, más baratas que pedir cada pieza por separado.</p>
+    </div>
+    <div class="layer wrap packs">
+      <article class="pack rise tilt">
+        <header><h3 data-en="Launch">Lanzamiento</h3><span class="pill mono" data-en="Start">Inicio</span></header>
+        <p data-en="The essentials to introduce your brand on social media.">Lo esencial para presentar su marca en redes.</p>
+        <ul><li data-en="Animated logo">Logo animado</li><li data-en="1 product video">1 video de producto</li><li data-en="1 trending reel">1 reel de tendencia</li></ul>
+        <footer><div class="amt num" data-p="1590" data-launch="940" data-note>$1,590</div><div class="save mono"><span data-en="You save">Ahorra</span> <span data-p="380" data-launch="185">$380</span></div>
+        <a class="btn btn-ghost" data-wa-svc="Paquete Lanzamiento" data-en-svc="Launch package" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="I want this one">Quiero este</span></a></footer>
+      </article>
+      <article class="pack pack-star rise tilt">
+        <header><h3 data-en="Sell online">Ventas en línea</h3><span class="pill mono" data-en="Most popular">Más pedido</span></header>
+        <p data-en="Everything your customer needs to buy from you without doubts.">Todo lo que su cliente necesita para comprarle sin dudas.</p>
+        <ul><li data-en="Explainer video">Video informativo</li><li data-en="6-image carousel">Carrusel de 6 imágenes</li><li data-en="3 product mockups">3 mockups de producto</li></ul>
+        <footer><div class="amt num" data-p="1390" data-launch="890" data-note>$1,390</div><div class="save mono"><span data-en="You save">Ahorra</span> <span data-p="340" data-launch="125">$340</span></div>
+        <a class="btn btn-solid" data-wa-svc="Paquete Ventas en línea" data-en-svc="Sell online package" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="I want this one">Quiero este</span></a></footer>
+      </article>
+      <article class="pack rise tilt">
+        <header><h3 data-en="Monthly">Mensual</h3><span class="pill mono" data-en="Cancel anytime">Sin plazo forzoso</span></header>
+        <p data-en="Constant presence, with new content every week. Cancel whenever you want.">Presencia constante, con contenido nuevo cada semana. Cancele cuando quiera.</p>
+        <ul><li data-en="4 product videos">4 videos de producto</li><li data-en="2 trending reels">2 reels de tendencia</li><li data-en="Posting calendar">Calendario de publicación</li></ul>
+        <footer><div class="amt"><span class="num" data-p="2900" data-launch="1600" data-note>$2,900</span> <small data-en="/ month">/ mes</small></div><div class="save mono"><span data-en="You save">Ahorra</span> <span data-p="1240" data-launch="720">$1,240</span></div>
+        <a class="btn btn-ghost" data-wa-svc="Plan mensual" data-en-svc="Monthly plan" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="I want this one">Quiero este</span></a></footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ GARANTÍA + POR QUÉ ============ -->
+  <section class="guarantee dark window" data-theme="dark" id="garantia" aria-labelledby="g-title">
+    <div class="layer wrap g-top">
+      <div class="g-seal">
+        <div class="cromo-slot" data-cromo="torus" aria-hidden="true"></div>
+        <svg class="seal-text" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="sealRing" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1 -172 0"/></defs>
+          <text><textPath href="#sealRing" id="sealText" textLength="535" lengthAdjust="spacing">GARANTÍA CVRCVMO · ANTICIPO PROTEGIDO · GARANTÍA CVRCVMO · ANTICIPO PROTEGIDO ·</textPath></text>
+        </svg>
+      </div>
+      <div>
+        <p class="label"><span class="idx">04</span><span data-en="Guarantee">Garantía</span></p>
+        <h2 id="g-title" class="display-2 split" data-en="Zero risk <em>for you.</em>">Cero riesgo <em>para usted.</em></h2>
+        <p class="head-p rise" data-en="We know it's hard to trust a studio you just met. That's why we take the risk, not you.">Sabemos que no es fácil confiar en un estudio que acaba de conocer. Por eso el riesgo lo tomamos nosotros, no usted.</p>
+      </div>
+    </div>
+    <ol class="layer wrap g-list">
+      <li class="rise"><span class="g-n mono">01</span><h3 data-en="Free sample before you pay">Muestra gratis antes de pagar</h3><p data-en="We send you a sample made for your business (an image or a short draft) so you can see the style before deciding. If you don't like it, you pay nothing.">Le enviamos una muestra hecha para su negocio (una imagen o un boceto corto) para que vea el estilo antes de decidir. Si no le convence, no paga nada.</p></li>
+      <li class="rise"><span class="g-n mono">02</span><h3 data-en="Refundable deposit">Anticipo reembolsable</h3><p data-en="If the first version doesn't match what we agreed in your written quote, we refund 100% of your deposit.">Si la primera versión no corresponde a lo que acordamos en su cotización por escrito, le devolvemos el 100% de su anticipo.</p></li>
+      <li class="rise"><span class="g-n mono">03</span><h3 data-en="On time or it's cheaper">A tiempo o con descuento</h3><p data-en="Every quote has a delivery date. If we're late, we take 10% off your balance.">Cada cotización lleva fecha de entrega. Si nos pasamos, le descontamos 10% del saldo.</p></li>
+      <li class="rise"><span class="g-n mono">04</span><h3 data-en="Everything is yours">Todo es suyo</h3><p data-en="Once paid, you get the final files in high quality, without watermarks, to use wherever you want.">Al liquidar, recibe los archivos finales en alta calidad y sin marca de agua, para usarlos donde quiera.</p></li>
+    </ol>
+    <div class="layer wrap pay rise">
+      <p data-en="<b>We never ask for 100% upfront.</b> 50% to start and 50% when you approve the final version. Payment by bank transfer (SPEI), with a receipt for every payment and a written quote with a reference number."><b>Nunca le pedimos el 100% por adelantado.</b> 50% para empezar y 50% al aprobar la versión final. Pago por transferencia bancaria (SPEI), con recibo de cada pago y cotización por escrito con folio.</p>
+      <a class="link-arrow" href="terminos/index.html"><span data-en="Read full terms">Leer términos completos</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+
+    <div class="layer wrap why" id="comparar">
+      <div class="head">
+        <div>
+          <p class="label"><span data-en="Why us">Por qué</span></p>
+          <h3 class="display-3 split" data-en="Why <em>work with us?</em>">¿Por qué <em>con nosotros?</em></h3>
+        </div>
+        <p class="head-p rise" data-en="Agency-level quality, without agency prices or long contracts.">Calidad de agencia, sin precio de agencia ni contratos largos.</p>
+      </div>
+      <div class="compare rise" role="table" aria-label="Comparación" data-en-aria="Comparison">
+        <div class="cmp-row cmp-head" role="row"><span role="columnheader"><span class="sr" data-en="Feature">Característica</span></span><span role="columnheader" data-en="Traditional agency">Agencia tradicional</span><span role="columnheader" class="us">CVRCVMO</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader" data-en="Monthly content">Contenido mensual</span><span role="cell" data-en="$8,000–$25,000 / month*">$8,000–$25,000 al mes*</span><span role="cell" class="us"><span data-en="From">Desde</span> <span data-p="2900" data-launch="1600">$2,900</span></span></div>
+        <div class="cmp-row" role="row"><span role="rowheader" data-en="See a sample before paying">Ver una muestra antes de pagar</span><span role="cell" data-en="Uncommon">Poco común</span><span role="cell" class="us" data-en="Free, always">Gratis, siempre</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader" data-en="Minimum term">Plazo forzoso</span><span role="cell" data-en="Often several months">Con frecuencia, varios meses</span><span role="cell" class="us" data-en="None">Ninguno</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader" data-en="Who you talk to">Con quién habla</span><span role="cell" data-en="An account manager">Un ejecutivo de cuenta</span><span role="cell" class="us" data-en="Directly with the designer">Directo con quien diseña</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader" data-en="First version">Primera versión</span><span role="cell" data-en="On their schedule">Según su calendario</span><span role="cell" class="us" data-en="24 to 72 hours">24 a 72 horas</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader" data-en="If it doesn't deliver">Si no cumple</span><span role="cell" data-en="Depends on the contract">Depende del contrato</span><span role="cell" class="us" data-en="Your deposit back">Le devolvemos su anticipo</span></div>
+      </div>
+      <p class="foot-note" data-en="*Reference range published by 2026 price guides for digital marketing agencies in Mexico.">*Rango de referencia publicado por guías de precios de agencias de marketing digital en México (2026).</p>
+    </div>
+  </section>
+
+  <!-- ============ PARA SU NEGOCIO ============ -->
+  <section class="niches-sec sheet" data-theme="light" id="para" aria-labelledby="para-title">
+    <div class="layer wrap head">
+      <div>
+        <p class="label"><span class="idx">05</span><span data-en="Made for you">Para su negocio</span></p>
+        <h2 id="para-title" class="display-2 split" data-en="Made for <em>your business</em>">Hecho para <em>su negocio</em></h2>
+      </div>
+      <p class="head-p rise" data-en="We work with the businesses of Playa del Carmen: we know what your customers look for before visiting you and what makes them choose you.">Trabajamos con los negocios de Playa del Carmen: sabemos qué buscan sus clientes antes de visitarlo y qué los hace elegirlo.</p>
+    </div>
+    <div class="layer wrap niches">
+      <article class="niche rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a6 6 0 01-6 6H10a6 6 0 01-6-6V9z"/><path d="M17 11h1.5a2.5 2.5 0 010 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg><h3 data-en="Cafés &amp; restaurants">Cafés y restaurantes</h3><p data-en="Your menu animated in Spanish and English, your dishes on video and a website with menu, location and WhatsApp.">Su menú animado en español e inglés, sus platillos en video y una página con menú, ubicación y WhatsApp.</p><span class="start"><small class="mono" data-en="Start with">Empiece con</small><span data-en="Menu explainer video">Video informativo del menú</span></span></article>
+      <article class="niche rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg><h3 data-en="Beauty &amp; nails">Belleza y uñas</h3><p data-en="A brand that looks as good as your work: logo, colors and reels of your designs.">Una marca que se vea al nivel de su trabajo: logo, colores y reels de sus diseños.</p><span class="start"><small class="mono" data-en="Start with">Empiece con</small><span data-en="Logo + brand kit">Logo + kit de marca</span></span></article>
+      <article class="niche rise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a2 2 0 112-2"/><path d="M12 7v2L3 16h18l-9-7"/></svg><h3 data-en="Boutiques &amp; fashion brands">Boutiques y marcas de ropa</h3><p data-en="Video lookbooks, mockups to sell before producing, and an online catalog.">Lookbooks en video, mockups para vender antes de producir y catálogo en línea.</p><span class="start"><small class="mono" data-en="Start with">Empiece con</small><span data-en="Product reel">Reel de producto</span></span></article>
+      <article class="niche rise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg><h3 data-en="Barbershops &amp; services">Barberías y servicios</h3><p data-en="Your logo in motion, reels of your work and a button to book on WhatsApp.">Su logo en movimiento, reels de sus cortes y un botón para reservar por WhatsApp.</p><span class="start"><small class="mono" data-en="Start with">Empiece con</small><span data-en="Animated logo">Logo animado</span></span></article>
+    </div>
+    <div class="layer wrap audit rise">
+      <div>
+        <p class="label"><span data-en="Free · no commitment">Gratis · sin compromiso</span></p>
+        <h3 class="display-3" data-en="Not sure <em>what you need?</em>">¿No sabe <em>qué necesita?</em></h3>
+        <p data-en="We review your Instagram or your Google profile and send you 3 specific improvements within 24 hours. Even if you don't hire us.">Revisamos su Instagram o su perfil de Google y le mandamos 3 mejoras concretas en menos de 24 horas. Aunque no nos contrate.</p>
+      </div>
+      <a class="btn btn-solid btn-lg magnet" data-wa="revision" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="Get a free review">Pedir revisión gratis</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ PROCESO ============ -->
+  <section class="process-sec" data-theme="light" id="proceso" aria-labelledby="proc-title">
+    <div class="layer wrap head">
+      <div>
+        <p class="label"><span class="idx">06</span><span data-en="Process">Proceso</span></p>
+        <h2 id="proc-title" class="display-2 split" data-en="How <em>we work</em>">Cómo <em>trabajamos</em></h2>
+      </div>
+      <p class="head-p rise" data-en="Short and clear, from the first message to the final files. You always know what's next and what you're paying for.">Corto y claro, del primer mensaje a los archivos finales. Siempre sabe qué sigue y qué está pagando.</p>
+    </div>
+    <ol class="layer wrap steps" id="steps">
+      <li class="step"><span class="step-n">01</span><div><h3 data-en="Message">Mensaje</h3><p data-en="Tell us what you sell and what you need, by WhatsApp or Instagram.">Nos cuenta qué vende y qué necesita, por WhatsApp o Instagram.</p></div></li>
+      <li class="step"><span class="step-n">02</span><div><h3 data-en="Free sample">Muestra gratis</h3><p data-en="We send you a sample of the style for your business, at no cost.">Le enviamos una muestra del estilo para su negocio, sin costo.</p></div></li>
+      <li class="step"><span class="step-n">03</span><div><h3 data-en="Written quote">Cotización por escrito</h3><p data-en="Price, deliverables, delivery date and guarantee, with a reference number.">Precio, entregables, fecha de entrega y garantía, con folio.</p></div></li>
+      <li class="step"><span class="step-n">04</span><div><h3 data-en="50% deposit">Anticipo de 50%</h3><p data-en="By bank transfer, with a receipt. That books your project.">Por transferencia, con recibo. Con eso agendamos su proyecto.</p></div></li>
+      <li class="step"><span class="step-n">05</span><div><h3 data-en="First version">Primera versión</h3><p data-en="In 24 to 72 hours (5 to 7 days for websites), with 2 rounds of changes.">En 24 a 72 horas (5 a 7 días en páginas web), con 2 rondas de cambios.</p></div></li>
+      <li class="step"><span class="step-n">06</span><div><h3 data-en="Delivery">Entrega</h3><p data-en="When you approve, you pay the other 50% and get your final files.">Al aprobar, liquida el otro 50% y recibe sus archivos finales.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- ============ FUNDADOR ============ -->
+  <section class="about dark window" data-theme="dark" id="nosotros" aria-labelledby="about-title">
+    <div class="layer wrap about-grid">
+      <figure class="portrait" id="portrait">
+        <div class="cromo-slot portrait-slot" data-cromo="c" id="portraitSlot" aria-hidden="true"></div>
+        <img data-src="img/diego.jpg" alt="Diego Cárcamo, fundador de CVRCVMO Marketing" data-en-alt="Diego Cárcamo, founder of CVRCVMO Marketing" id="portraitImg" width="960" height="1200" hidden>
+        <figcaption><b>Diego Cárcamo</b><span class="mono" data-en="Founder · Creative director">Fundador · Director creativo</span></figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="label"><span class="idx">07</span><span data-en="Studio">Estudio</span></p>
+        <h2 id="about-title" class="display-2 split" data-en="Who's <em>behind it</em>">Quién está <em>detrás</em></h2>
+        <p class="rise" data-en="I'm <b>Diego Cárcamo</b>, founder of CVRCVMO Marketing. I make animated videos, brand design and websites for businesses that already have a great product and need their image to match it.">Soy <b>Diego Cárcamo</b>, fundador de CVRCVMO Marketing. Hago videos animados, diseño de marca y páginas web para negocios que ya tienen un buen producto y necesitan que su imagen esté a la altura.</p>
+        <p class="rise" data-en="I work from Playa del Carmen: in person with local businesses and remotely with clients across Mexico. <b>You talk directly to me</b>, from the first message to delivery.">Trabajo desde Playa del Carmen: en persona con negocios de la zona y a distancia con clientes de todo México. <b>Usted habla directamente conmigo</b>, desde el primer mensaje hasta la entrega.</p>
+        <dl class="facts rise">
+          <div><dt class="mono" data-en="Based in">Base</dt><dd>Playa del Carmen, Quintana Roo</dd></div>
+          <div><dt class="mono" data-en="Service">Atención</dt><dd data-en="In person in Playa del Carmen · remote across Mexico">En persona en Playa del Carmen · a distancia en todo México</dd></div>
+          <div><dt class="mono" data-en="Content">Contenido</dt><dd data-en="Spanish and English">En español e inglés</dd></div>
+          <div><dt class="mono" data-en="Reply time">Respuesta</dt><dd data-en="Within 24 hours">En menos de 24 horas</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PREGUNTAS ============ -->
+  <section class="faq-sec sheet" data-theme="light" id="preguntas" aria-labelledby="faq-title">
+    <div class="layer wrap faq">
+      <div class="faq-head">
+        <p class="label"><span class="idx">08</span><span data-en="FAQ">Preguntas</span></p>
+        <h2 id="faq-title" class="display-2 split" data-en="Questions, <em>answered</em>">Preguntas <em>frecuentes</em></h2>
+        <a class="link-arrow" data-wa="hola" href="https://wa.me/529843182480" target="_blank" rel="noopener"><span data-en="Another question? Ask on WhatsApp">¿Otra duda? Pregunte por WhatsApp</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="faq-list">
+        <details class="rise" open><summary data-en="How do I know this isn't a scam?">¿Cómo sé que no es una estafa?</summary><div class="ans"><p data-en="It's a fair question. You see a free sample before paying; we never ask for 100% upfront; every payment comes with a receipt and a written quote; and if the first version doesn't match what we agreed, we refund your deposit. If your business is in Playa del Carmen, we can also meet in person.">Es una pregunta válida. Usted ve una muestra gratis antes de pagar; nunca pedimos el 100% por adelantado; cada pago lleva recibo y cotización por escrito; y si la primera versión no cumple lo acordado, le devolvemos su anticipo. Si su negocio está en Playa del Carmen, también podemos vernos en persona.</p></div></details>
+        <details class="rise"><summary data-en="Why do you ask for a deposit?">¿Por qué piden anticipo?</summary><div class="ans"><p data-en="To book your spot in our schedule and start production. It's only 50%, and it's covered by the refund guarantee.">Para apartar su lugar en la agenda y empezar a producir. Es solo el 50%, y está cubierto por la garantía de devolución.</p></div></details>
+        <details class="rise"><summary data-en="Do you issue invoices (factura)?">¿Dan factura?</summary><div class="ans"><p data-en="Not at the moment. You get a written quote and a receipt for every payment.">Por el momento no emitimos factura. Le entregamos cotización por escrito y recibo de cada pago.</p></div></details>
+        <details class="rise"><summary data-en="What if I don't like it?">¿Y si no me gusta?</summary><div class="ans"><p data-en="Every project includes 2 rounds of changes. If the first version still doesn't match what we agreed in writing, we refund your deposit.">Cada proyecto incluye 2 rondas de cambios. Si aun así la primera versión no corresponde a lo que acordamos por escrito, le devolvemos su anticipo.</p></div></details>
+        <details class="rise"><summary data-en="Do you work outside Playa del Carmen?">¿Trabajan con negocios fuera de Playa del Carmen?</summary><div class="ans"><p data-en="Yes. The whole process works over WhatsApp and video calls. Hustlers Ambition, for example, is a clothing brand from Mexico City.">Sí. Todo el proceso funciona por WhatsApp y videollamada. Por ejemplo, Hustlers Ambition es una marca de ropa de la Ciudad de México.</p></div></details>
+        <details class="rise"><summary data-en="What do I need to get started?">¿Qué necesito para empezar?</summary><div class="ans"><p data-en="Your logo (if you have one) and photos of your products or your place. If you don't have good photos, we can make mockups or work with the ones on your Google profile.">Su logo (si tiene) y fotos de sus productos o de su local. Si no tiene buenas fotos, podemos hacer mockups o trabajar con las de su perfil de Google.</p></div></details>
+        <details class="rise"><summary data-en="Is the website mine?">¿La página web es mía?</summary><div class="ans"><p data-en="Yes. It belongs to your business and you get all the files. We publish it for you and, if you want your own domain (for example yourbrand.com), you buy it in your name and we connect it.">Sí. Queda a nombre de su negocio y le entregamos todos los archivos. La publicamos por usted y, si quiere su propio dominio (por ejemplo sumarca.com), lo compra a su nombre y lo conectamos.</p></div></details>
+        <details class="rise"><summary data-en="Can I cancel the monthly plan?">¿Puedo cancelar el plan mensual?</summary><div class="ans"><p data-en="Yes, whenever you want, by letting us know before your next payment. There's no minimum term.">Sí, cuando quiera, avisando antes de su siguiente pago. No hay plazo forzoso.</p></div></details>
+        <details class="rise"><summary data-en="What formats do you deliver?">¿En qué formatos entregan?</summary><div class="ans"><p data-en="Vertical for TikTok, Reels and stories (1080 × 1920), horizontal (1920 × 1080) and square if you need it.">Vertical para TikTok, Reels e historias (1080 × 1920), horizontal (1920 × 1080) y cuadrado si lo necesita.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section class="contact dark window" data-theme="dark" id="contacto" aria-labelledby="contact-title">
+    <div class="layer wrap contact-grid">
+      <div class="contact-copy">
+        <p class="label"><span class="idx">09</span><span data-en="Contact">Contacto</span></p>
+        <h2 id="contact-title" class="display-1 split" data-en="Let's make it <em>look expensive.</em>">Hagamos algo <em>que se vea caro.</em></h2>
+        <p class="rise" data-en="Tell us about your business and we'll send you a free sample. The message opens in WhatsApp; nothing is sent until you press send.">Cuéntenos de su negocio y le enviamos una muestra gratis. El mensaje se abre en WhatsApp; no se envía nada hasta que usted lo mande.</p>
+        <form class="quote rise" id="quote">
+          <label class="field"><span data-en="Your name">Su nombre</span><input name="nombre" autocomplete="name" required></label>
+          <label class="field"><span data-en="Business">Negocio</span><input name="negocio" autocomplete="organization" placeholder="Ej. cafetería, boutique" data-en-placeholder="e.g. café, boutique" required></label>
+          <label class="field wide"><span data-en="What do you need?">¿Qué necesita?</span>
+            <select name="servicio">
+              <option value="una muestra gratis" data-en="A free sample" data-en-value="a free sample">Una muestra gratis</option>
+              <option value="un video o reel" data-en="A video or reel" data-en-value="a video or reel">Un video o reel</option>
+              <option value="logo y kit de marca" data-en="Logo and brand kit" data-en-value="a logo and brand kit">Logo y kit de marca</option>
+              <option value="una página web" data-en="A website" data-en-value="a website">Una página web</option>
+              <option value="el plan mensual" data-en="Monthly plan" data-en-value="the monthly plan">Plan mensual</option>
+              <option value="una revisión gratis de mi Instagram" data-en="A free review of my Instagram" data-en-value="a free review of my Instagram">Una revisión gratis de mi Instagram</option>
+              <option value="asesoría, no estoy seguro" data-en="Not sure yet" data-en-value="advice, I'm not sure yet">No estoy seguro</option>
+            </select>
+          </label>
+          <button class="btn btn-solid btn-lg magnet wide" type="submit"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-en="Send via WhatsApp">Enviar por WhatsApp</span></button>
+        </form>
+      </div>
+      <div class="contact-side">
+        <div class="cromo-slot contact-slot" data-cromo="star" aria-hidden="true"></div>
+        <dl class="contact-list rise">
+          <div><dt class="mono">WhatsApp</dt><dd><a data-wa="hola" href="https://wa.me/529843182480" target="_blank" rel="noopener">984 318 2480</a></dd></div>
+          <div><dt class="mono">Instagram</dt><dd><a href="https://instagram.com/cvrcvmo.mk" target="_blank" rel="noopener">@cvrcvmo.mk</a></dd></div>
+          <div><dt class="mono">TikTok</dt><dd><a href="https://www.tiktok.com/@cvrcvmo.mk" target="_blank" rel="noopener">@cvrcvmo.mk</a></dd></div>
+          <div><dt class="mono" data-en="Payments">Pagos</dt><dd data-en="Bank transfer (SPEI), with receipt">Transferencia (SPEI), con recibo</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-theme="dark">
+  <div class="layer wrap foot-in">
+    <p class="foot-word" aria-hidden="true">CVRCVMO</p>
+    <div class="foot-row">
+      <span>© 2026 CVRCVMO Marketing · Diego Cárcamo · Playa del Carmen, Q. Roo</span>
+      <span><a href="terminos/index.html" data-en="Terms &amp; guarantee">Términos y garantía</a> · <span data-en="Prices in Mexican pesos (MXN).">Precios en pesos mexicanos (MXN).</span></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" data-wa="hola" href="https://wa.me/529843182480" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-en-aria="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<dialog class="viewer" id="viewer" aria-label="Trabajo" data-en-aria="Work">
+  <video id="viewerVideo" playsinline controls></video>
+  <button class="viewer-x" type="button" id="viewerClose" aria-label="Cerrar" data-en-aria="Close"><i></i><i></i></button>
+</dialog>
+</body>
+</html>
