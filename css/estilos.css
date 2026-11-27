@@ -199,18 +199,18 @@ html:not(.js) .split .w > span { transform: none; }
 .escultura-slot { display: block; position: relative; width: 100%; height: 100%; }
 
 /* ---------- portada ---------- */
-.hero { background: var(--ink); }
+.hero { background: var(--ink); --lw: min(92vw, 1560px); }
 .hero-track { position: relative; height: 210vh; }
 .hero-pin, .hero-ui { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 /* la capa de textos va encima del lienzo de la escultura; la del nombre, debajo */
 .hero-ui { z-index: 2; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
 .hero-ui > * { pointer-events: auto; }
 .hero-pin::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(42% 46% at 50% 38%, rgba(240, 238, 233, calc(.07 * var(--glow, 0))), transparent 70%); }
-.hero-logo { position: absolute; left: 50%; top: 38%; width: min(92vw, 1560px); color: var(--ivory); transform: translate(-50%, -50%) scale(calc(1 + var(--hp, 0) * .22)); opacity: calc(1 - var(--hp, 0) * 1.5); }
+.hero-logo { position: absolute; left: 50%; top: 38%; width: var(--lw); color: var(--ivory); transform: translate(-50%, -50%) scale(calc(1 + var(--hp, 0) * .22)); opacity: calc(1 - var(--hp, 0) * 1.5); }
 .logo-hero path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .revealed .logo-hero path { animation: trazo 1.9s var(--ease) forwards; animation-delay: calc(1.7s + var(--i) * .07s); }
 @keyframes trazo { to { stroke-dashoffset: 0; } }
-.hero-slot { position: absolute; left: 50%; top: 38%; width: min(40vh, 400px); height: min(58vh, 600px); transform: translate(-50%, -50%); border-radius: 30px; -webkit-tap-highlight-color: transparent; }
+.hero-slot { position: absolute; left: calc(50% - var(--lw) * 10 / 488); top: 38%; height: min(calc(var(--lw) * .38), 60vh); width: min(calc(var(--lw) * .19), 30vh); transform: translate(-50%, -50%); border-radius: 30px; -webkit-tap-highlight-color: transparent; }
 .escultura-fallback { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .no-webgl .hero-slot .escultura-fallback { display: block; }
 .hero-top { position: absolute; top: 92px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 var(--pad); color: var(--silver); opacity: calc(1 - var(--hp, 0) * 3); }
@@ -229,8 +229,10 @@ html:not(.js) .split .w > span { transform: none; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 @media (max-width: 999px) {
   .hero-track { height: 150vh; }
-  .hero-logo { top: 22%; width: 92vw; }
-  .hero-slot { top: 23%; width: 40vw; height: 27svh; }
+  .hero { --lw: 92vw; }
+  .hero-logo { top: 22%; }
+  .hero-slot { top: 22%; }
+  .hero-pin::before { background: radial-gradient(60% 30% at 50% 22%, rgba(240, 238, 233, calc(.07 * var(--glow, 0))), transparent 70%); }
   .hero-top { display: none; }
   .hero-bottom { gap: 14px; }
   .hero-kicker { margin-bottom: 8px; font-size: 10px; }
@@ -280,6 +282,11 @@ html:not(.js) .split .w > span { transform: none; }
 
 /* ---------- obras: exposición ---------- */
 .obras { background: var(--ink); padding: var(--sec) 0 calc(var(--sec) + 40px); }
+.obras-slot { height: 190px; width: 190px; justify-self: end; margin: -10px 0 -20px; }
+@media (min-width: 1000px) {
+  .obras .sec-head { grid-template-columns: 1fr minmax(200px, 17vw) minmax(280px, 30vw); }
+  .obras-slot { width: 100%; height: clamp(220px, 32vh, 320px); margin: 0; align-self: center; }
+}
 .hall { position: relative; }
 .hall-pin { position: relative; }
 .hall-track { display: flex; align-items: center; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px var(--pad) 70px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -516,8 +523,10 @@ html[lang="en"] .svc-ask::after { content: 'Request on WhatsApp'; }
 
 /* ---------- proceso (marfil) ---------- */
 .proceso { padding: var(--sec) 0 calc(var(--sec) + 40px); }
+.proc-grid { display: grid; gap: 8px; }
+.proc-visual { position: relative; height: 250px; }
 .pasos { position: relative; display: grid; }
-.pasos::before, .pasos::after { content: ''; position: absolute; left: calc(var(--pad) + 23px); top: 18px; bottom: 30px; width: 1px; background: var(--line); }
+.pasos::before, .pasos::after { content: ''; position: absolute; left: 23px; top: 18px; bottom: 30px; width: 1px; background: var(--line); }
 .pasos::after { background: var(--ink); transform-origin: top; transform: scaleY(var(--p, 0)); }
 .paso { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 4px 22px; padding: 14px 0 38px; }
 .paso-n { grid-row: span 2; position: relative; z-index: 1; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 20px; background: var(--ivory); border: 1px solid var(--line); color: var(--mute); transition: background-color .6s, color .6s, border-color .6s; }
@@ -525,6 +534,10 @@ html[lang="en"] .svc-ask::after { content: 'Request on WhatsApp'; }
 .paso h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 44px); line-height: 1.05; opacity: .4; transition: opacity .7s var(--ease); }
 .paso p { color: var(--mute); max-width: 48ch; opacity: .55; transition: opacity .7s var(--ease); }
 .paso.on h3, .paso.on p { opacity: 1; }
+@media (min-width: 1000px) {
+  .proc-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, 28vw); gap: 5vw; align-items: start; }
+  .proc-visual { order: 2; position: sticky; top: 14vh; height: 70vh; max-height: 680px; }
+}
 @media (min-width: 900px) {
   .paso { grid-template-columns: 48px 1fr 1fr; gap: 40px; align-items: baseline; padding: 18px 0 48px; }
   .paso-n { grid-row: auto; align-self: center; }
@@ -616,12 +629,15 @@ html[lang="en"] .svc-ask::after { content: 'Request on WhatsApp'; }
 /* ---------- respaldo sin WebGL ---------- */
 .no-webgl [data-escultura] { background-position: center; background-size: contain; background-repeat: no-repeat; }
 .no-webgl [data-escultura="monolito"]:not(.hero-slot) { background-image: url('../img/escultura/monolito.webp'); }
-.no-webgl [data-escultura="orbe"] { background-image: url('../img/escultura/orbe.webp'); }
-.no-webgl [data-escultura="cristal"] { background-image: url('../img/escultura/cristal.webp'); }
-.no-webgl [data-escultura="torcido"] { background-image: url('../img/escultura/torcido.webp'); }
-.no-webgl [data-escultura="cubo"] { background-image: url('../img/escultura/cubo.webp'); }
-.no-webgl [data-escultura="sello"] { background-image: url('../img/escultura/sello.webp'); }
-.no-webgl [data-escultura="columna"] { background-image: url('../img/escultura/columna.webp'); }
+.no-webgl [data-escultura="fragmentos"] { background-image: url('../img/escultura/fragmentos.webp'); }
+.no-webgl [data-escultura="diafragma"] { background-image: url('../img/escultura/diafragma.webp'); }
+.no-webgl [data-escultura="traza"] { background-image: url('../img/escultura/traza.webp'); }
+.no-webgl [data-escultura="arco"] { background-image: url('../img/escultura/arco.webp'); }
+.no-webgl [data-escultura="fotogramas"] { background-image: url('../img/escultura/fotogramas.webp'); }
+.no-webgl [data-escultura="portal"] { background-image: url('../img/escultura/portal.webp'); }
+.no-webgl [data-escultura="dintel"] { background-image: url('../img/escultura/dintel.webp'); }
+.no-webgl [data-escultura="modulos"] { background-image: url('../img/escultura/modulos.webp'); }
+.no-webgl [data-escultura="vision"] { background-image: url('../img/escultura/vision.webp'); }
 
 /* ---------- menos movimiento ---------- */
 @media (prefers-reduced-motion: reduce) {
