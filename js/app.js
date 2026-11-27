@@ -35,10 +35,10 @@ $('.lang').addEventListener('click', (e) => {
 
 /* ---------------- WhatsApp: mensajes ya escritos ---------------- */
 const MSG = {
-  muestra: T('Hola Diego, vi su página y me gustaría una muestra gratis para mi negocio.', "Hi Diego, I saw your website and I'd like a free sample for my business."),
+  muestra: T('Hola Diego, vi su página y me gustaría solicitar una muestra gratuita para mi negocio.', "Hi Diego, I saw your website and I'd like to request a free sample for my business."),
   hola: T('Hola Diego, vi su página y tengo una pregunta.', 'Hi Diego, I saw your website and I have a question.'),
-  marca: T('Hola Diego, vi el antes y después en su página y me gustaría ver cómo se vería mi marca.', "Hi Diego, I saw the before & after on your website and I'd like to see how my brand would look."),
-  revision: T('Hola Diego, me gustaría una revisión gratis de mi Instagram. Mi cuenta es: @', "Hi Diego, I'd like a free review of my Instagram. My account is: @"),
+  marca: T('Hola Diego, vi el antes y después en su página y me gustaría solicitar una propuesta para mi marca.', "Hi Diego, I saw the before & after on your website and I'd like to request a proposal for my brand."),
+  revision: T('Hola Diego, me gustaría solicitar la revisión gratuita de mi perfil. Mi cuenta es: @', "Hi Diego, I'd like to request the free review of my profile. My account is: @"),
 };
 const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 $$('[data-wa]').forEach((a) => { a.href = waLink(MSG[a.getAttribute('data-wa')]); });
@@ -54,7 +54,7 @@ $('#quote').addEventListener('submit', (e) => {
   const a = document.createElement('a');
   a.href = waLink(text); a.target = '_blank'; a.rel = 'noopener';
   document.body.appendChild(a); a.click(); a.remove();
-  $('#formMsg').textContent = T('Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 984 318 2480.', "We opened WhatsApp with your message. If it didn't open, message us at +52 984 318 2480.");
+  $('#formMsg').textContent = T('Abrimos WhatsApp con su mensaje. Si no se abrió, escríbanos al 984 318 2480.', "We've opened WhatsApp with your message. If it didn't open, write to us at +52 984 318 2480.");
 });
 
 /* ---------------- precios: de lanzamiento hasta el 30 de noviembre; desde el 1 de diciembre, tarifas nuevas ---------------- */
@@ -69,7 +69,7 @@ if (Date.now() < LAUNCH_ENDS) {
     if (!el.hasAttribute('data-note')) return;
     const note = document.createElement('span');
     note.className = 'next-price';
-    note.textContent = T('Desde el 1 dic: ', 'From Dec 1: ') + fmt(el.getAttribute('data-p'));
+    note.textContent = T('Desde el 1 de diciembre: ', 'From December 1: ') + fmt(el.getAttribute('data-p'));
     const price = el.closest('.svc-price');
     if (price) price.appendChild(note);
     else (el.closest('.amt') || el).insertAdjacentElement('afterend', note);
@@ -287,7 +287,7 @@ const discLinks = $$('.disc-nav a'), caps = discLinks.map((a) => $(a.getAttribut
 const pasos = $('#pasos'), pasoEls = $$('.paso', pasos);
 const pieLogo = $('.pie-logo'), casoImg = $('.caso-media img');
 const waFloat = $('#waFloat'), contacto = $('#contacto');
-const ids = ['inicio', 'obras', 'disciplinas', 'garantia', 'proceso', 'estudio', 'preguntas', 'contacto'];
+const ids = ['inicio', 'manifiesto', 'obras', 'disciplinas', 'industrias', 'garantia', 'comparar', 'proceso', 'estudio', 'preguntas', 'contacto'];
 const navSecs = ids.map((id) => document.getElementById(id));
 let ticking = false;
 
