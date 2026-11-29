@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CVRCVMO Auditoría Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@300;500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  body{margin:0}
+  /* Layout: documento editorial de una columna ancha con márgenes asimétricos (índice a la izquierda, contenido desplazado a la derecha). Un solo mundo visual: negro. */
+  :root {
+    --ink: #0b0b0c;        /* negro profundo */
+    --ink-2: #131315;      /* superficie */
+    --line: #2a2b2f;       /* filetes */
+    --ivory: #e8e3d7;      /* marfil mate */
+    --steel: #7e848d;      /* gris acero */
+    --silver: #c3c7cc;     /* plata */
+    --wire: #3a3c41;       /* trazos de wireframe */
+    --display: "Grenze Gotisch", "UnifrakturMaguntia", Georgia, serif;
+    --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--silver); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--ivory); color: var(--ink); }
+  a { color: var(--ivory); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
+  .num { font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { color: var(--ivory); margin: 0; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 0.92; letter-spacing: -0.01em; }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.005em; }
+  p { margin: 0; max-width: 66ch; }
+  .lead { font-size: 1.12rem; color: var(--silver); }
+  .muted { color: var(--steel); }
+
+  /* ---------- Portada ---------- */
+  .cover { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  .cover .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mark { font-family: var(--display); font-weight: 700; color: var(--ivory); line-height: 0.78; font-size: clamp(4.6rem, 19vw, 15.5rem); letter-spacing: -0.02em; margin-left: -0.04em; }
+  .cover-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 860px) { .cover-grid { grid-template-columns: 5fr 4fr; align-items: end; } .cover-grid .stamp { justify-self: end; } }
+  .cover-grid p.lead { font-size: 1.25rem; color: var(--ivory); }
+  .stamp { border: 1px solid var(--steel); padding: 14px 16px; display: grid; gap: 4px; min-width: 0; max-width: 340px; }
+  .stamp b { font-family: var(--mono); font-weight: 500; color: var(--ivory); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tag { font-family: var(--display); font-size: 1.5rem; color: var(--steel); letter-spacing: 0.02em; }
+
+  /* ---------- Índice ---------- */
+  .toc { border-bottom: 1px solid var(--line); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .toc li { border-left: 1px solid var(--line); }
+  .toc li:first-child { border-left: 0; }
+  .toc a { display: grid; gap: 2px; padding: 16px 14px; text-decoration: none; color: var(--silver); }
+  .toc a:hover { background: var(--ink-2); color: var(--ivory); }
+  .toc a span { font-family: var(--mono); font-size: 0.7rem; color: var(--steel); letter-spacing: 0.12em; }
+
+  /* ---------- Secciones ---------- */
+  section.block { border-bottom: 1px solid var(--line); }
+  section.block > .wrap { padding-block: 72px; display: grid; gap: 36px; }
+  .head { display: grid; gap: 18px; }
+  @media (min-width: 960px) {
+    .head { grid-template-columns: 220px 1fr; align-items: start; }
+    .body { margin-left: 220px; }
+  }
+  .head .label { padding-top: 0.9rem; }
+  .body { display: grid; gap: 40px; min-width: 0; }
+
+  .split { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .split { grid-template-columns: 1fr 1fr; } .split.r { grid-template-columns: 3fr 2fr; } }
+  .split > * { min-width: 0; }
+
+  ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ul.plain li { padding-left: 18px; position: relative; }
+  ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--steel); }
+  .note { border-left: 1px solid var(--ivory); padding: 4px 0 4px 18px; color: var(--ivory); }
+
+  pre.tree { margin: 0; font-family: var(--mono); font-size: 0.82rem; line-height: 1.7; color: var(--silver); background: var(--ink-2); border: 1px solid var(--line); padding: 20px; overflow-x: auto; }
+  pre.tree em { color: var(--steel); font-style: normal; }
+
+  /* Flujo de repositorios */
+  .flow { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; } }
+  .node { border: 1px solid var(--wire); padding: 16px; display: grid; gap: 6px; align-content: start; }
+  .node.lock { border-style: dashed; }
+  .node b { color: var(--ivory); font-weight: 600; }
+  .arrow { align-self: center; justify-self: center; font-family: var(--mono); color: var(--steel); }
+
+  /* Fases */
+  ol.phases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.phases li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  ol.phases li span { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; padding-top: 2px; }
+  ol.phases li.now span, ol.phases li.now b { color: var(--ivory); }
+  ol.phases b { color: var(--silver); font-weight: 600; }
+
+  /* Paleta */
+  .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--line); }
+  @media (min-width: 760px) { .swatches { grid-template-columns: 3fr 1.4fr 1fr 1fr; } }
+  .sw { min-height: 150px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+  .sw.k { background: var(--ink); color: var(--steel); border-right: 1px solid var(--line); }
+  .sw.i { background: var(--ivory); color: var(--ink); }
+  .sw.s { background: var(--steel); color: var(--ink); }
+  .sw.p { background: linear-gradient(115deg, #9da2a8, #e4e6e9 45%, #8d9298 70%, #cfd2d6); color: var(--ink); }
+  .sw b { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
+
+  /* Tipografía */
+  .spec { border: 1px solid var(--line); padding: 24px; display: grid; gap: 14px; overflow: hidden; }
+  .spec .g { font-family: var(--display); color: var(--ivory); font-size: clamp(3rem, 9vw, 6.5rem); line-height: 0.9; font-weight: 300; }
+  .spec .g b { font-weight: 700; }
+  .spec .s { font-family: var(--sans); color: var(--ivory); font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+  .spec .m { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .spec-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.7rem; color: var(--steel); letter-spacing: 0.1em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 10px; }
+
+  /* Fotografía: tres encuadres de muestra hechos solo con CSS */
+  .frames { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 760px) { .frames { grid-template-columns: 1.3fr 1fr 0.8fr; align-items: end; } }
+  .frame { position: relative; aspect-ratio: 4 / 5; max-width: 100%; background: #0e0e10; overflow: hidden; border: 1px solid var(--line); }
+  .frame.wide { aspect-ratio: 3 / 4; grid-column: 1 / -1; }
+  @media (min-width: 760px) { .frame.wide { grid-column: auto; aspect-ratio: 4 / 5; } .frame.tall { aspect-ratio: 2 / 3; } }
+  .frame::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--fx, 30%) var(--fy, 28%), rgba(232,227,215,0.55), rgba(195,199,204,0.12) 22%, transparent 46%); }
+  .frame::after { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .frame figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font-family: var(--mono); font-size: 0.68rem; color: var(--ivory); letter-spacing: 0.08em; text-transform: uppercase; }
+  .frame .silhouette { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 46%; height: 62%; background: #050506; border-radius: 48% 48% 6% 6% / 30% 30% 4% 4%; box-shadow: -6px -4px 18px rgba(232,227,215,0.18); }
+  .frame .screen { position: absolute; left: 14%; top: 22%; width: 72%; height: 44%; border: 1px solid rgba(195,199,204,0.5); background: rgba(232,227,215,0.06); transform: rotate(-6deg); }
+
+  /* Tablas */
+  .tbl { overflow-x: auto; border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--mono); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); background: var(--ink-2); }
+  tbody th { color: var(--ivory); font-weight: 500; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  tr.hi th, tr.hi td { background: rgba(232,227,215,0.05); }
+  tr.hi th { color: var(--ivory); }
+  tr.group td { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); padding-top: 18px; }
+  tbody tr:last-child > * { border-bottom: 0; }
+
+  /* ---------- Wireframes ---------- */
+  .wf-row { display: grid; gap: 28px; }
+  .wf-pair { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .wf-pair { grid-template-columns: 260px 1fr; align-items: start; } }
+  .wf-scroll { overflow-x: auto; }
+  .wf { position: relative; border: 1px solid var(--wire); background: #0d0d0f; color: var(--steel); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .wf.desk { width: 100%; min-width: 720px; aspect-ratio: 16 / 10; display: grid; grid-template-rows: 44px 1fr 46px; overflow: hidden; }
+  .wf .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 18px; border-bottom: 1px solid var(--wire); }
+  .wf .bar .logo { font-family: var(--display); font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--ivory); }
+  .wf .bar nav { display: flex; gap: 18px; }
+  .wf .pill { border: 1px solid var(--silver); color: var(--ivory); padding: 5px 10px; }
+  .wf .stage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 12px; padding: 26px 18px 0; }
+  .wf .eyebrow { grid-column: 1 / 7; }
+  .wf .headline { grid-column: 1 / 9; grid-row: 2; z-index: 2; font-family: var(--display); text-transform: none; letter-spacing: -0.01em; color: var(--ivory); font-size: clamp(38px, 6.2vw, 74px); line-height: 0.86; font-weight: 500; margin-top: 10px; }
+  .wf .sub { grid-column: 1 / 6; grid-row: 3; margin-top: 18px; display: grid; gap: 6px; position: relative; z-index: 2; }
+  .wf .lines i { display: block; height: 6px; background: var(--wire); margin-bottom: 6px; }
+  .wf .cta { display: flex; gap: 10px; margin-top: 12px; }
+  .wf .btn { border: 1px solid var(--ivory); background: var(--ivory); color: var(--ink); padding: 8px 12px; }
+  .wf .btn.ghost { background: none; color: var(--ivory); border-color: transparent; border-bottom: 1px solid var(--steel); padding-inline: 0; }
+  .wf .media { position: absolute; right: 18px; top: 22px; width: 33%; aspect-ratio: 4 / 5; border: 1px solid var(--silver); background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(126,132,141,0.12) 9px 10px); display: flex; align-items: flex-end; padding: 10px; color: var(--ivory); }
+  .wf .media small { display: block; color: var(--steel); }
+  .wf .ghostmark { position: absolute; left: 6px; bottom: -0.32em; opacity: 0.55; font-family: var(--display); font-weight: 700; text-transform: none; letter-spacing: -0.02em; font-size: clamp(90px, 15vw, 190px); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--wire); white-space: nowrap; z-index: 0; }
+  .wf .proof { display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: center; border-top: 1px solid var(--wire); padding: 0 18px; gap: 12px; background: #0d0d0f; position: relative; z-index: 3; }
+  .wf .proof span:last-child { color: var(--ivory); }
+  .pin { position: absolute; z-index: 5; width: 20px; height: 20px; border-radius: 50%; background: var(--ivory); color: var(--ink); font-family: var(--mono); font-size: 10px; font-weight: 500; display: grid; place-items: center; letter-spacing: 0; }
+
+  .wf.phone { position: relative; width: 260px; max-width: 100%; border-radius: 26px; padding: 14px 14px 60px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; justify-self: center; }
+  .wf.phone .bar { padding: 0 2px 10px; }
+  .wf.phone .headline { font-family: var(--display); text-transform: none; letter-spacing: -0.01em; color: var(--ivory); font-size: 40px; line-height: 0.86; font-weight: 500; }
+  .wf.phone .media { position: relative; right: auto; top: auto; width: 78%; margin-left: auto; }
+  .wf.phone .btn { text-align: center; }
+  .wf.phone .proof2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-top: 1px solid var(--wire); padding-top: 8px; font-size: 8.5px; }
+  .wf.phone .fab { position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ivory); display: grid; place-items: center; color: var(--ivory); font-size: 8px; background: #0d0d0f; }
+
+  ol.pins { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: p; }
+  ol.pins li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 0.92rem; }
+  ol.pins li::before { counter-increment: p; content: counter(p, upper-alpha); width: 20px; height: 20px; border-radius: 50%; background: var(--ivory); color: var(--ink); font-family: var(--mono); font-size: 10px; display: grid; place-items: center; margin-top: 2px; }
+  ol.pins b { color: var(--ivory); font-weight: 600; }
+
+  /* Mapa de secciones */
+  .map { display: grid; gap: 0; border: 1px solid var(--line); }
+  .map .row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .map .row:last-child { border-bottom: 0; }
+  @media (min-width: 760px) { .map .row { grid-template-columns: 56px 1.1fr 1.6fr; gap: 18px; align-items: baseline; } }
+  .map .n { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; }
+  .map .t { font-family: var(--display); color: var(--ivory); font-size: 1.9rem; line-height: 1; font-weight: 500; }
+  .map .t small { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--steel); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px; }
+  .map .src { font-size: 0.9rem; }
+  .map .src code { font-family: var(--mono); font-size: 0.78rem; color: var(--silver); }
+
+  .qa { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .qa > div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { .qa > div { grid-template-columns: 40px 1fr 1.2fr; gap: 18px; } }
+  .qa .n { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; }
+  .qa b { color: var(--ivory); font-weight: 600; }
+
+  footer .wrap { padding-block: 48px 64px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: end; }
+  footer .tag { font-size: 2.2rem; color: var(--ivory); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toc a, a { transition: background-color .2s ease, color .2s ease; }
+  }
+</style>
+
+<style>
+  .st { display: inline-block; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 7px; white-space: nowrap; }
+  .st.k { background: var(--ivory); color: var(--ink); }
+  .st.r { border: 1px solid var(--steel); color: var(--steel); text-decoration: line-through; }
+  .st.p { border: 1px dashed var(--ivory); color: var(--ivory); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; font-size: 0.86rem; }
+  .divs { display: grid; gap: 0; border: 1px solid var(--line); }
+  @media (min-width: 760px) { .divs { grid-template-columns: 1fr 1fr; } .divs > div + div { border-left: 1px solid var(--line); } }
+  .divs > div { padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .divs .big { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 0.9; color: var(--ivory); font-weight: 500; }
+  .shot { margin: 0; border: 1px solid var(--line); background: var(--ink-2); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 10px 14px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); }
+</style>
+
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <span class="label">CVRCVMO® · Nueva etapa · Fase 1 de 5</span>
+      <span class="label num">29 · 11 · 2026</span>
+    </div>
+    <div class="mark" aria-label="CVRCVMO">CVRCVMO</div>
+    <div class="cover-grid">
+      <p class="lead">Auditoría de todo lo que existe hoy: qué identidad se conserva, qué oferta pasa a Web Experiences y Automation Systems, qué sale de la página pública y qué falta definir antes de diseñar el Hero. No se modificó ninguna versión.</p>
+      <div class="stamp">
+        <span class="label">Estado</span>
+        <b>Esperando dos cosas de Diego</b>
+        <span class="muted">El enlace de Viron Digital Power y las decisiones del apartado 07.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <ol class="wrap" style="padding-left:max(0px, env(safe-area-inset-left, 0px));padding-right:max(0px, env(safe-area-inset-right, 0px))">
+    <li><a href="#versiones"><span>01</span>Qué existe</a></li>
+    <li><a href="#identidad"><span>02</span>Identidad</a></li>
+    <li><a href="#oferta"><span>03</span>Oferta y precios</a></li>
+    <li><a href="#garantias"><span>04</span>Garantías y términos</a></li>
+    <li><a href="#proyectos"><span>05</span>Proyectos</a></li>
+    <li><a href="#mapa"><span>06</span>Mapa preliminar</a></li>
+    <li><a href="#decisiones"><span>07</span>Decisiones</a></li>
+  </ol>
+</nav>
+
+<!-- 01 -->
+<section class="block" id="versiones">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">01 — Qué existe hoy</span>
+      <h2>Tres versiones. Ninguna se toca.</h2>
+    </div>
+    <div class="body">
+      <div class="flow" role="list" aria-label="Versiones actuales">
+        <div class="node lock" role="listitem"><span class="label">Publicada · cvrcvmo.mk</span><b>CVRCVMO Marketing</b><span class="muted">Video, diseño y páginas web. Wordmark gótico cromado con corona. Es la que ven hoy los clientes.</span></div>
+        <div class="arrow" aria-hidden="true">·</div>
+        <div class="node lock" role="listitem"><span class="label">Publicada · New-web</span><b>CVRCVMO Creative Studio</b><span class="muted">“Beyond visuals.” Aquí vive el lingote de acero en WebGL y el wordmark de trazo fino. 11 capítulos.</span></div>
+        <div class="arrow" aria-hidden="true">·</div>
+        <div class="node lock" role="listitem"><span class="label">Privada · fase 02 anterior</span><b>Hero de cromo líquido</b><span class="muted">Anillo de cromo a 90 BPM. Queda como referencia; la nueva etapa no parte de él.</span></div>
+      </div>
+      <figure class="shot"><img src="new-web-portada.jpg" alt="Portada actual de New-web: wordmark CVRCVMO de trazo fino con el lingote de acero al centro" width="1200" height="750"><figcaption>New-web hoy · el lingote con la C grabada al centro del wordmark</figcaption></figure>
+      <p>Además: el catálogo de servicios 2026 en PDF, el cotizador con folio y los términos vigentes desde el 22 de noviembre. La nueva etapa se construye en una versión independiente, sin tocar las publicadas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="block" id="identidad">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">02 — Identidad que se conserva</span>
+      <h2>El lingote es la marca.</h2>
+    </div>
+    <div class="body">
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Elemento</th><th scope="col">Dónde está</th><th scope="col">Decisión</th></tr></thead>
+          <tbody>
+            <tr class="hi"><th scope="row">Lingote de acero con la C grabada</th><td>New-web · <code>js/escultura.js</code>, WebGL sin librerías, con imágenes de respaldo</td><td><span class="st k">Conservar</span> elemento central del Hero</td></tr>
+            <tr><th scope="row">Familia de lingotes (barras apiladas, losas)</th><td>New-web · mismo archivo</td><td><span class="st k">Conservar</span> como sistema para las dos divisiones</td></tr>
+            <tr><th scope="row">Wordmark de trazo fino (M y O ojivales)</th><td>New-web · SVG en línea</td><td><span class="st p">Decidir</span> recomendado como logotipo</td></tr>
+            <tr><th scope="row">Wordmark gótico cromado</th><td>cvrcvmo.mk · <code>img/logo-lux.png</code>, <code>wordmark-3d.svg</code></td><td><span class="st p">Decidir</span> conviven dos logotipos</td></tr>
+            <tr><th scope="row">Corona dorada</th><td>cvrcvmo.mk</td><td><span class="st r">Retirar</span> fuera de la paleta</td></tr>
+            <tr><th scope="row">Negro, marfil, acero, plata</th><td>Las tres versiones</td><td><span class="st k">Conservar</span></td></tr>
+            <tr><th scope="row">Geist y Geist Mono</th><td>New-web y fase 02</td><td><span class="st k">Conservar</span> texto y datos</td></tr>
+            <tr><th scope="row">Instrument Serif (titulares de New-web)</th><td>New-web</td><td><span class="st r">Reemplazar</span> por gótica experimental</td></tr>
+            <tr><th scope="row">Sonido ambiente opcional</th><td>New-web · <code>js/sonido.js</code></td><td><span class="st p">Decidir</span></td></tr>
+            <tr><th scope="row">“Marketing”, “Creative Studio”, “Beyond visuals”</th><td>Nombre y lema actuales</td><td><span class="st r">Retirar</span> pasa a Independent Digital Studio</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Sobre la referencia de Viron Digital Power: no la encontré en internet con ese nombre. Antes de proponer el Hero necesito el enlace o capturas, para tomar de ella composición y jerarquía sin copiar nada de su marca.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="block" id="oferta">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">03 — Oferta y precios</span>
+      <h2>Se queda lo que es web o sistema.</h2>
+    </div>
+    <div class="body">
+      <div class="legend"><span><span class="st k">Conservar</span> pasa tal cual</span><span><span class="st p">Sin precio</span> se ofrece por cotización hasta que usted defina tarifa</span><span><span class="st r">Retirar</span> sale de la página pública</span></div>
+
+      <div class="divs">
+        <div>
+          <span class="label">01 — Web Experiences</span>
+          <span class="big">Web<br>Experiences</span>
+          <p>Lo único con precio publicado hoy es W.01 Página web.</p>
+        </div>
+        <div>
+          <span class="label">02 — Automation Systems</span>
+          <span class="big">Automation<br>Systems</span>
+          <p>No existe ningún precio, paquete ni condición publicada para automatización. Todo es nuevo.</p>
+        </div>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Servicio</th><th scope="col">Lo que dice hoy</th><th scope="col" class="r">Precio vigente</th><th scope="col">Decisión</th></tr></thead>
+          <tbody class="num">
+            <tr class="group"><td colspan="4">01 · Web Experiences</td></tr>
+            <tr class="hi"><th scope="row">W.01 Página web</th><td>Hasta 5 secciones · inicio, catálogo o servicios, galería, ubicación y WhatsApp · publicación incluida · conexión de dominio propio · 5–7 días</td><td class="r">desde $4,500</td><td><span class="st k">Conservar</span></td></tr>
+            <tr><th scope="row">Sitios corporativos · Landing pages · Portafolios · Páginas comerciales · Experiencias web personalizadas</th><td>No existen como servicio separado</td><td class="r">—</td><td><span class="st p">Sin precio</span> ¿los cubre W.01?</td></tr>
+            <tr class="group"><td colspan="4">02 · Automation Systems</td></tr>
+            <tr><th scope="row">Instalación de sistemas</th><td>Nuevo</td><td class="r">—</td><td><span class="st p">Sin precio</span></td></tr>
+            <tr><th scope="row">Mantenimiento mensual</th><td>Nuevo</td><td class="r">—</td><td><span class="st p">Sin precio</span></td></tr>
+            <tr><th scope="row">Sistemas avanzados</th><td>Nuevo</td><td class="r">—</td><td><span class="st p">Sin precio</span></td></tr>
+            <tr><th scope="row">Mantenimiento avanzado</th><td>Nuevo</td><td class="r">—</td><td><span class="st p">Sin precio</span></td></tr>
+            <tr class="group"><td colspan="4">Sale de la oferta pública</td></tr>
+            <tr><th scope="row">V.01–V.04 Video de producto, Reel de tendencia, Video informativo, Logo animado</th><td>Motion</td><td class="r">$490–$890</td><td><span class="st r">Retirar</span></td></tr>
+            <tr><th scope="row">D.01–D.04 Logo, Kit de marca, Carrusel, Mockup</th><td>Design</td><td class="r">$190–$1,290</td><td><span class="st r">Retirar</span></td></tr>
+            <tr><th scope="row">Paquetes Lanzamiento, Ventas en línea, Mensual</th><td>Combinaciones de video y diseño</td><td class="r">$1,390–$2,900</td><td><span class="st r">Retirar</span></td></tr>
+            <tr><th scope="row">C.02 Revisión gratuita de Instagram o Google</th><td>Gancho de marketing en redes</td><td class="r">Gratis</td><td><span class="st r">Retirar</span> o adaptar (decisión 5)</td></tr>
+            <tr><th scope="row">Tabla “Agencia tradicional vs. CVRCVMO”</th><td>Compara contenido mensual de redes</td><td class="r">$8,000–$25,000</td><td><span class="st r">Retirar</span></td></tr>
+            <tr><th scope="row">Antes y después de Café Marea</th><td>Rediseño de logotipo</td><td class="r">—</td><td><span class="st r">Retirar</span></td></tr>
+            <tr><th scope="row">Promoción −20% de lanzamiento</th><td>Vence el 30 de noviembre</td><td class="r">—</td><td><span class="st r">Vencida</span> al publicar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Los servicios retirados no se borran de ningún archivo: dejan de aparecer en la nueva página. El catálogo PDF 2026 queda desactualizado para la nueva oferta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="block" id="garantias">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">04 — Garantías y términos</span>
+      <h2>Las reglas de confianza se quedan.</h2>
+    </div>
+    <div class="body">
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Condición actual</th><th scope="col">Web Experiences</th><th scope="col">Automation Systems</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Muestra gratis antes de pagar</th><td><span class="st k">Aplica</span></td><td><span class="st p">Decidir</span> ¿qué es una muestra de un sistema?</td></tr>
+            <tr><th scope="row">Anticipo 100% reembolsable si la primera versión no cumple la cotización</th><td><span class="st k">Aplica</span></td><td><span class="st p">Decidir</span></td></tr>
+            <tr><th scope="row">A tiempo o 10% de descuento sobre el saldo</th><td><span class="st k">Aplica</span></td><td><span class="st p">Decidir</span></td></tr>
+            <tr><th scope="row">2 rondas de cambios</th><td><span class="st k">Aplica</span></td><td><span class="st p">Decidir</span></td></tr>
+            <tr><th scope="row">Pagos 50/50 por SPEI, recibo de cada pago, cotización con folio, sin factura</th><td><span class="st k">Aplica</span></td><td><span class="st k">Aplica</span> a la instalación; la mensualidad necesita regla</td></tr>
+            <tr><th scope="row">Primera versión en 24–72 h</th><td><span class="st r">No</span> la web dice 5–7 días</td><td><span class="st p">Decidir</span></td></tr>
+            <tr><th scope="row">Archivos finales sin marca de agua al liquidar</th><td><span class="st k">Aplica</span> el sitio es del cliente</td><td><span class="st p">Decidir</span> ¿cuentas y accesos a nombre del cliente?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="plain">
+        <li><b style="color:var(--ivory)">Términos que siguen igual:</b> 02 muestra, 03 cotización, 04 pagos y aviso de seguridad, 05 garantía de anticipo, 06 entrega a tiempo, 07 cambios, 10 cancelación y 11 datos.</li>
+        <li><b style="color:var(--ivory)">Términos que ya no aplican:</b> 08 habla de música con licencia en videos y 09 del plan mensual de contenido.</li>
+        <li><b style="color:var(--ivory)">Términos que faltan:</b> el mantenimiento mensual de sistemas (qué incluye, cómo se paga, cómo se cancela) y el uso de datos de los clientes de su cliente dentro de un sistema. Puedo redactar una propuesta, pero el texto final es decisión suya.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="block" id="proyectos">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">05 — Proyectos que se pueden mostrar</span>
+      <h2>Pocos, reales y bien identificados.</h2>
+    </div>
+    <div class="body">
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">Proyecto</th><th scope="col">Tipo</th><th scope="col">División</th></tr></thead>
+          <tbody>
+            <tr class="hi"><th scope="row">Hustlers Ambition · anuncio 3D interactivo</th><td>Cliente real</td><td>Web Experiences</td></tr>
+            <tr><th scope="row">Página de CVRCVMO (cvrcvmo.mk)</th><td>Proyecto propio</td><td>Web Experiences</td></tr>
+            <tr><th scope="row">CVRCVMO Creative Studio (New-web) y su escultura WebGL</th><td>Proyecto propio</td><td>Web Experiences</td></tr>
+            <tr><th scope="row">Cotizador con folio y PDF de cotizaciones y recibos</th><td>Sistema propio</td><td>Automation Systems</td></tr>
+            <tr><th scope="row">Visual Studies Nº 001</th><td>Experimento propio</td><td>Laboratorio 3D</td></tr>
+            <tr><th scope="row">Reels y videos de Hustlers Ambition; AURUM, NOVA, Maison Véra, Halo, Café Marea</th><td>Cliente y conceptos de video y diseño</td><td><span class="st r">Fuera</span> no corresponden a las divisiones</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Automation Systems no tiene todavía un proyecto de cliente. El cotizador es el único sistema real que se puede mostrar, y se presentaría como sistema propio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="block" id="mapa">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">06 — Mapa preliminar</span>
+      <h2>Seis preguntas, en ese orden.</h2>
+    </div>
+    <div class="body">
+      <p class="lead">Lo detallo en la fase 2. Este es el recorrido que propongo para que la página responda lo que usted pidió, en el mismo orden.</p>
+      <div class="map">
+        <div class="row"><span class="n">01</span><span class="t">Hero<small>Quiénes somos</small></span><span class="src">CVRCVMO® · Independent Digital Studio. Wordmark, lingote y “Two specialties. One digital studio.” Cotizar por WhatsApp.</span></div>
+        <div class="row"><span class="n">02</span><span class="t">Two specialties<small>Qué hacemos</small></span><span class="src">Pantalla dividida: Web Experiences y Automation Systems, cada una con su lingote y su entrada propia.</span></div>
+        <div class="row"><span class="n">03</span><span class="t">The problem<small>Qué resolvemos</small></span><span class="src">Negocios que se ven por debajo de lo que valen y que pierden clientes por responder tarde. Una frase por división, sin bloques de texto.</span></div>
+        <div class="row"><span class="n">04</span><span class="t">Services<small>Qué ofrecemos</small></span><span class="src">W.01 con su precio; los demás formatos web y los cuatro niveles de automatización por cotización.</span></div>
+        <div class="row"><span class="n">05</span><span class="t">Work<small>Qué hemos hecho</small></span><span class="src">Los proyectos de la tabla anterior, cada uno marcado como cliente, propio o experimento.</span></div>
+        <div class="row"><span class="n">06</span><span class="t">How we work<small>Cómo trabajar</small></span><span class="src">Proceso, garantías, pagos 50/50, preguntas frecuentes y contacto con cotización por WhatsApp.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="block" id="decisiones">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">07 — Decisiones</span>
+      <h2>Lo que necesito para seguir.</h2>
+    </div>
+    <div class="body">
+      <div class="qa">
+        <div><span class="n">1</span><b>Viron Digital Power</b><span>Enlace o capturas. Sin la referencia no propongo el Hero, para no adivinar.</span></div>
+        <div><span class="n">2</span><b>El símbolo ®</b><span>Solo se puede usar si CVRCVMO está registrada ante el IMPI. Usarlo sin registro es una infracción en la ley mexicana de propiedad industrial. Si está en trámite o no hay registro, uso ™ o nada.</span></div>
+        <div><span class="n">3</span><b>Logotipo</b><span>¿Wordmark de trazo fino de New-web (recomendado, va con el lingote) o el gótico cromado de cvrcvmo.mk?</span></div>
+        <div><span class="n">4</span><b>Precios de Automation Systems</b><span>No existe ninguno. ¿Publico los cuatro niveles como “por cotización” hasta que usted defina tarifas?</span></div>
+        <div><span class="n">5</span><b>W.01 y los formatos web</b><span>¿Landing pages, portafolios, sitios corporativos y comerciales entran en “Página web desde $4,500”, o van por cotización? ¿Y la revisión gratis de Instagram se retira o se convierte en revisión gratis de su página web?</span></div>
+        <div><span class="n">6</span><b>Garantías en automatización</b><span>¿Aplican la muestra gratis, el anticipo reembolsable, las 2 rondas y el 10% por retraso? ¿Cómo se paga y cancela el mantenimiento mensual?</span></div>
+        <div><span class="n">7</span><b>Cotizador como caso</b><span>¿Puedo mostrarlo como sistema propio de CVRCVMO, sin datos de clientes ni bancarios?</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="tag">Two specialties. One digital studio.</span>
+    <span class="label">CVRCVMO · Fase 1 · Auditoría para revisión</span>
+  </div>
+</footer>
+
+</body>
+</html>
