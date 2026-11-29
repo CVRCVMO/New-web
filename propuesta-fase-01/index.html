@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CVRCVMO Nueva Web · Fase 01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@300;500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  body{margin:0}
+  /* Layout: documento editorial de una columna ancha con márgenes asimétricos (índice a la izquierda, contenido desplazado a la derecha). Un solo mundo visual: negro. */
+  :root {
+    --ink: #0b0b0c;        /* negro profundo */
+    --ink-2: #131315;      /* superficie */
+    --line: #2a2b2f;       /* filetes */
+    --ivory: #e8e3d7;      /* marfil mate */
+    --steel: #7e848d;      /* gris acero */
+    --silver: #c3c7cc;     /* plata */
+    --wire: #3a3c41;       /* trazos de wireframe */
+    --display: "Grenze Gotisch", "UnifrakturMaguntia", Georgia, serif;
+    --sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--silver); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--ivory); color: var(--ink); }
+  a { color: var(--ivory); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 3px; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--steel); }
+  .num { font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { color: var(--ivory); margin: 0; text-wrap: balance; }
+  h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.6rem, 6.4vw, 5.2rem); line-height: 0.92; letter-spacing: -0.01em; }
+  h3 { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; letter-spacing: -0.005em; }
+  p { margin: 0; max-width: 66ch; }
+  .lead { font-size: 1.12rem; color: var(--silver); }
+  .muted { color: var(--steel); }
+
+  /* ---------- Portada ---------- */
+  .cover { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  .cover .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+  .cover-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .mark { font-family: var(--display); font-weight: 700; color: var(--ivory); line-height: 0.78; font-size: clamp(4.6rem, 19vw, 15.5rem); letter-spacing: -0.02em; margin-left: -0.04em; }
+  .cover-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 860px) { .cover-grid { grid-template-columns: 5fr 4fr; align-items: end; } .cover-grid .stamp { justify-self: end; } }
+  .cover-grid p.lead { font-size: 1.25rem; color: var(--ivory); }
+  .stamp { border: 1px solid var(--steel); padding: 14px 16px; display: grid; gap: 4px; min-width: 0; max-width: 340px; }
+  .stamp b { font-family: var(--mono); font-weight: 500; color: var(--ivory); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .tag { font-family: var(--display); font-size: 1.5rem; color: var(--steel); letter-spacing: 0.02em; }
+
+  /* ---------- Índice ---------- */
+  .toc { border-bottom: 1px solid var(--line); }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .toc li { border-left: 1px solid var(--line); }
+  .toc li:first-child { border-left: 0; }
+  .toc a { display: grid; gap: 2px; padding: 16px 14px; text-decoration: none; color: var(--silver); }
+  .toc a:hover { background: var(--ink-2); color: var(--ivory); }
+  .toc a span { font-family: var(--mono); font-size: 0.7rem; color: var(--steel); letter-spacing: 0.12em; }
+
+  /* ---------- Secciones ---------- */
+  section.block { border-bottom: 1px solid var(--line); }
+  section.block > .wrap { padding-block: 72px; display: grid; gap: 36px; }
+  .head { display: grid; gap: 18px; }
+  @media (min-width: 960px) {
+    .head { grid-template-columns: 220px 1fr; align-items: start; }
+    .body { margin-left: 220px; }
+  }
+  .head .label { padding-top: 0.9rem; }
+  .body { display: grid; gap: 40px; min-width: 0; }
+
+  .split { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .split { grid-template-columns: 1fr 1fr; } .split.r { grid-template-columns: 3fr 2fr; } }
+  .split > * { min-width: 0; }
+
+  ul.plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  ul.plain li { padding-left: 18px; position: relative; }
+  ul.plain li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--steel); }
+  .note { border-left: 1px solid var(--ivory); padding: 4px 0 4px 18px; color: var(--ivory); }
+
+  pre.tree { margin: 0; font-family: var(--mono); font-size: 0.82rem; line-height: 1.7; color: var(--silver); background: var(--ink-2); border: 1px solid var(--line); padding: 20px; overflow-x: auto; }
+  pre.tree em { color: var(--steel); font-style: normal; }
+
+  /* Flujo de repositorios */
+  .flow { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; } }
+  .node { border: 1px solid var(--wire); padding: 16px; display: grid; gap: 6px; align-content: start; }
+  .node.lock { border-style: dashed; }
+  .node b { color: var(--ivory); font-weight: 600; }
+  .arrow { align-self: center; justify-self: center; font-family: var(--mono); color: var(--steel); }
+
+  /* Fases */
+  ol.phases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.phases li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  ol.phases li span { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; padding-top: 2px; }
+  ol.phases li.now span, ol.phases li.now b { color: var(--ivory); }
+  ol.phases b { color: var(--silver); font-weight: 600; }
+
+  /* Paleta */
+  .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 1px solid var(--line); }
+  @media (min-width: 760px) { .swatches { grid-template-columns: 3fr 1.4fr 1fr 1fr; } }
+  .sw { min-height: 150px; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+  .sw.k { background: var(--ink); color: var(--steel); border-right: 1px solid var(--line); }
+  .sw.i { background: var(--ivory); color: var(--ink); }
+  .sw.s { background: var(--steel); color: var(--ink); }
+  .sw.p { background: linear-gradient(115deg, #9da2a8, #e4e6e9 45%, #8d9298 70%, #cfd2d6); color: var(--ink); }
+  .sw b { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
+
+  /* Tipografía */
+  .spec { border: 1px solid var(--line); padding: 24px; display: grid; gap: 14px; overflow: hidden; }
+  .spec .g { font-family: var(--display); color: var(--ivory); font-size: clamp(3rem, 9vw, 6.5rem); line-height: 0.9; font-weight: 300; }
+  .spec .g b { font-weight: 700; }
+  .spec .s { font-family: var(--sans); color: var(--ivory); font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+  .spec .m { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .spec-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.7rem; color: var(--steel); letter-spacing: 0.1em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 10px; }
+
+  /* Fotografía: tres encuadres de muestra hechos solo con CSS */
+  .frames { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 760px) { .frames { grid-template-columns: 1.3fr 1fr 0.8fr; align-items: end; } }
+  .frame { position: relative; aspect-ratio: 4 / 5; max-width: 100%; background: #0e0e10; overflow: hidden; border: 1px solid var(--line); }
+  .frame.wide { aspect-ratio: 3 / 4; grid-column: 1 / -1; }
+  @media (min-width: 760px) { .frame.wide { grid-column: auto; aspect-ratio: 4 / 5; } .frame.tall { aspect-ratio: 2 / 3; } }
+  .frame::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--fx, 30%) var(--fy, 28%), rgba(232,227,215,0.55), rgba(195,199,204,0.12) 22%, transparent 46%); }
+  .frame::after { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: screen; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .frame figcaption { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font-family: var(--mono); font-size: 0.68rem; color: var(--ivory); letter-spacing: 0.08em; text-transform: uppercase; }
+  .frame .silhouette { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 46%; height: 62%; background: #050506; border-radius: 48% 48% 6% 6% / 30% 30% 4% 4%; box-shadow: -6px -4px 18px rgba(232,227,215,0.18); }
+  .frame .screen { position: absolute; left: 14%; top: 22%; width: 72%; height: 44%; border: 1px solid rgba(195,199,204,0.5); background: rgba(232,227,215,0.06); transform: rotate(-6deg); }
+
+  /* Tablas */
+  .tbl { overflow-x: auto; border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--mono); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); background: var(--ink-2); }
+  tbody th { color: var(--ivory); font-weight: 500; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  tr.hi th, tr.hi td { background: rgba(232,227,215,0.05); }
+  tr.hi th { color: var(--ivory); }
+  tr.group td { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--steel); padding-top: 18px; }
+  tbody tr:last-child > * { border-bottom: 0; }
+
+  /* ---------- Wireframes ---------- */
+  .wf-row { display: grid; gap: 28px; }
+  .wf-pair { display: grid; gap: 28px; }
+  @media (min-width: 760px) { .wf-pair { grid-template-columns: 260px 1fr; align-items: start; } }
+  .wf-scroll { overflow-x: auto; }
+  .wf { position: relative; border: 1px solid var(--wire); background: #0d0d0f; color: var(--steel); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .wf.desk { width: 100%; min-width: 720px; aspect-ratio: 16 / 10; display: grid; grid-template-rows: 44px 1fr 46px; overflow: hidden; }
+  .wf .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 18px; border-bottom: 1px solid var(--wire); }
+  .wf .bar .logo { font-family: var(--display); font-size: 18px; letter-spacing: 0; text-transform: none; color: var(--ivory); }
+  .wf .bar nav { display: flex; gap: 18px; }
+  .wf .pill { border: 1px solid var(--silver); color: var(--ivory); padding: 5px 10px; }
+  .wf .stage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 12px; padding: 26px 18px 0; }
+  .wf .eyebrow { grid-column: 1 / 7; }
+  .wf .headline { grid-column: 1 / 9; grid-row: 2; z-index: 2; font-family: var(--display); text-transform: none; letter-spacing: -0.01em; color: var(--ivory); font-size: clamp(38px, 6.2vw, 74px); line-height: 0.86; font-weight: 500; margin-top: 10px; }
+  .wf .sub { grid-column: 1 / 6; grid-row: 3; margin-top: 18px; display: grid; gap: 6px; position: relative; z-index: 2; }
+  .wf .lines i { display: block; height: 6px; background: var(--wire); margin-bottom: 6px; }
+  .wf .cta { display: flex; gap: 10px; margin-top: 12px; }
+  .wf .btn { border: 1px solid var(--ivory); background: var(--ivory); color: var(--ink); padding: 8px 12px; }
+  .wf .btn.ghost { background: none; color: var(--ivory); border-color: transparent; border-bottom: 1px solid var(--steel); padding-inline: 0; }
+  .wf .media { position: absolute; right: 18px; top: 22px; width: 33%; aspect-ratio: 4 / 5; border: 1px solid var(--silver); background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(126,132,141,0.12) 9px 10px); display: flex; align-items: flex-end; padding: 10px; color: var(--ivory); }
+  .wf .media small { display: block; color: var(--steel); }
+  .wf .ghostmark { position: absolute; left: 6px; bottom: -0.32em; opacity: 0.55; font-family: var(--display); font-weight: 700; text-transform: none; letter-spacing: -0.02em; font-size: clamp(90px, 15vw, 190px); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--wire); white-space: nowrap; z-index: 0; }
+  .wf .proof { display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: center; border-top: 1px solid var(--wire); padding: 0 18px; gap: 12px; background: #0d0d0f; position: relative; z-index: 3; }
+  .wf .proof span:last-child { color: var(--ivory); }
+  .pin { position: absolute; z-index: 5; width: 20px; height: 20px; border-radius: 50%; background: var(--ivory); color: var(--ink); font-family: var(--mono); font-size: 10px; font-weight: 500; display: grid; place-items: center; letter-spacing: 0; }
+
+  .wf.phone { position: relative; width: 260px; max-width: 100%; border-radius: 26px; padding: 14px 14px 60px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; justify-self: center; }
+  .wf.phone .bar { padding: 0 2px 10px; }
+  .wf.phone .headline { font-family: var(--display); text-transform: none; letter-spacing: -0.01em; color: var(--ivory); font-size: 40px; line-height: 0.86; font-weight: 500; }
+  .wf.phone .media { position: relative; right: auto; top: auto; width: 78%; margin-left: auto; }
+  .wf.phone .btn { text-align: center; }
+  .wf.phone .proof2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-top: 1px solid var(--wire); padding-top: 8px; font-size: 8.5px; }
+  .wf.phone .fab { position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--ivory); display: grid; place-items: center; color: var(--ivory); font-size: 8px; background: #0d0d0f; }
+
+  ol.pins { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: p; }
+  ol.pins li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 0.92rem; }
+  ol.pins li::before { counter-increment: p; content: counter(p, upper-alpha); width: 20px; height: 20px; border-radius: 50%; background: var(--ivory); color: var(--ink); font-family: var(--mono); font-size: 10px; display: grid; place-items: center; margin-top: 2px; }
+  ol.pins b { color: var(--ivory); font-weight: 600; }
+
+  /* Mapa de secciones */
+  .map { display: grid; gap: 0; border: 1px solid var(--line); }
+  .map .row { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 16px; border-bottom: 1px solid var(--line); }
+  .map .row:last-child { border-bottom: 0; }
+  @media (min-width: 760px) { .map .row { grid-template-columns: 56px 1.1fr 1.6fr; gap: 18px; align-items: baseline; } }
+  .map .n { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; }
+  .map .t { font-family: var(--display); color: var(--ivory); font-size: 1.9rem; line-height: 1; font-weight: 500; }
+  .map .t small { display: block; font-family: var(--mono); font-size: 0.68rem; color: var(--steel); letter-spacing: 0.14em; text-transform: uppercase; margin-top: 6px; }
+  .map .src { font-size: 0.9rem; }
+  .map .src code { font-family: var(--mono); font-size: 0.78rem; color: var(--silver); }
+
+  .qa { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .qa > div { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { .qa > div { grid-template-columns: 40px 1fr 1.2fr; gap: 18px; } }
+  .qa .n { font-family: var(--mono); color: var(--steel); font-size: 0.8rem; }
+  .qa b { color: var(--ivory); font-weight: 600; }
+
+  footer .wrap { padding-block: 48px 64px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: end; }
+  footer .tag { font-size: 2.2rem; color: var(--ivory); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toc a, a { transition: background-color .2s ease, color .2s ease; }
+  }
+</style>
+
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <span class="label">Nueva web · Fase 01 · Propuesta para revisión</span>
+      <span class="label num">29 · 11 · 2026</span>
+    </div>
+    <div class="mark" aria-label="CVRCVMO">CVRCVMO</div>
+    <div class="cover-grid">
+      <p class="lead">Arquitectura, dirección visual, navegación, wireframe de la portada y el plan para conservar cada precio, garantía y término que ya existe. No se escribió código del sitio y la página publicada no se tocó.</p>
+      <div class="stamp">
+        <span class="label">Estado</span>
+        <b>Esperando visto bueno de Diego</b>
+        <span class="muted">Seis decisiones abiertas al final de este documento.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contenido">
+  <ol class="wrap" style="padding-left:max(0px, env(safe-area-inset-left, 0px));padding-right:max(0px, env(safe-area-inset-right, 0px))">
+    <li><a href="#arquitectura"><span>01</span>Arquitectura</a></li>
+    <li><a href="#direccion"><span>02</span>Dirección visual</a></li>
+    <li><a href="#navegacion"><span>03</span>Navegación</a></li>
+    <li><a href="#wireframe"><span>04</span>Wireframe de portada</a></li>
+    <li><a href="#comercial"><span>05</span>Información comercial</a></li>
+    <li><a href="#decisiones"><span>06</span>Decisiones abiertas</a></li>
+  </ol>
+</nav>
+
+<!-- ======================= 01 ARQUITECTURA ======================= -->
+<section class="block" id="arquitectura">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">01 — Arquitectura</span>
+      <h2>Un proyecto aparte, sin tocar lo publicado.</h2>
+    </div>
+    <div class="body">
+      <p class="lead">La nueva web se desarrolla en su propia carpeta de este repositorio privado y se publica primero en una dirección de prueba independiente. El repositorio público <code>cvrcvmo.mk</code> sigue sirviendo la página actual hasta que usted apruebe el cambio.</p>
+
+      <div class="flow" role="list" aria-label="Recorrido de la nueva web">
+        <div class="node" role="listitem"><span class="label">Desarrollo · privado</span><b>cvrcvmo.trabajos / nueva-web/</b><span class="muted">Código, auditoría comercial, pruebas. Aquí se revisa cada fase.</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node" role="listitem"><span class="label">Vista previa · público</span><b>Repositorio nuevo (nombre por decidir)</b><span class="muted">GitHub Pages con <code>noindex</code>. Solo se copian archivos de la página, como hoy.</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="node lock" role="listitem"><span class="label">Producción · intacta</span><b>cvrcvmo.mk (main)</b><span class="muted">No se modifica en ninguna fase hasta su aprobación del lanzamiento.</span></div>
+      </div>
+
+      <div class="split r">
+        <pre class="tree" aria-label="Estructura de carpetas propuesta">nueva-web/
+├─ index.html            <em># portada con las 7 secciones</em>
+├─ terminos/index.html   <em># texto original, solo cambia el diseño</em>
+├─ assets/
+│  ├─ css/  tokens · base · secciones
+│  ├─ js/   idioma · precios · whatsapp · movimiento
+│  └─ fonts/ woff2 propias, recortadas a latín
+├─ media/
+│  ├─ img/    AVIF + WebP + JPG de respaldo
+│  ├─ video/  MP4 H.264 + póster por pieza
+│  └─ fotos/  sesión cinematográfica (fase 04)
+├─ datos/comercial.json  <em># fuente única: precios y garantías</em>
+├─ tools/verificar-comercial.mjs
+└─ fase-01/propuesta.html  <em># este documento</em></pre>
+        <div style="display:grid;gap:18px">
+          <h3>Tecnología</h3>
+          <ul class="plain">
+            <li>HTML, CSS y JavaScript sin framework, igual que hoy. Funciona en GitHub Pages sin compilar y se copia al repositorio público como ya lo hace.</li>
+            <li>Español en el HTML y inglés con el mismo sistema <code>data-en</code> y <code>?lang=en</code> de la página actual, para no perder lo que ya está traducido.</li>
+            <li>Tipografías alojadas en el propio sitio, recortadas: menos peticiones y sin depender de Google Fonts.</li>
+            <li>Meta de rendimiento: carga principal (LCP) menor a 2.5 s en 4G, menos de 40 KB de JavaScript, videos que solo cargan al verse.</li>
+            <li>Accesibilidad AA: contraste, teclado, foco visible, subtítulos en videos con voz y respeto a “reducir movimiento”.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <h3>Fases</h3>
+        <ol class="phases">
+          <li class="now"><span>01</span><div><b>Propuesta</b> · arquitectura, dirección, navegación, wireframe y auditoría comercial. Este documento.</div></li>
+          <li><span>02</span><div><b>Sistema visual y portada</b> · tokens, tipografía, componentes y el Hero funcionando en móvil y escritorio.</div></li>
+          <li><span>03</span><div><b>Las siete secciones</b> · contenido completo en español e inglés, con la verificación comercial automática.</div></li>
+          <li><span>04</span><div><b>Medios</b> · fotografía, optimización de videos e imágenes, casos de estudio.</div></li>
+          <li><span>05</span><div><b>Pruebas y vista previa</b> · celulares reales, Lighthouse, accesibilidad, enlaces de WhatsApp. Publicación en la dirección de prueba.</div></li>
+          <li><span>06</span><div><b>Lanzamiento</b> · solo con su aprobación: se reemplazan los archivos de <code>cvrcvmo.mk</code>, con la versión actual respaldada para volver atrás.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 02 DIRECCIÓN VISUAL ======================= -->
+<section class="block" id="direccion">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">02 — Dirección visual</span>
+      <h2>Underground, lujo y tecnología. Sin disfraz.</h2>
+    </div>
+    <div class="body">
+      <p class="lead">El hip-hop entra por la fotografía, el ritmo de la edición y la actitud del lenguaje, no por estereotipos gráficos. El resultado tiene que leerse igual de bien para un restaurante que para un músico.</p>
+
+      <div style="display:grid;gap:14px">
+        <h3>Color</h3>
+        <div class="swatches">
+          <div class="sw k"><b style="color:var(--ivory)">Negro profundo</b>#0B0B0C · fondo, 80% de la página</div>
+          <div class="sw i"><b>Marfil mate</b>#E8E3D7 · títulos y acciones</div>
+          <div class="sw s"><b>Gris acero</b>#7E848D · etiquetas</div>
+          <div class="sw p"><b>Plata</b>#C3C7CC · texto y detalles</div>
+        </div>
+        <p class="muted">La plata como reflejo solo aparece en el monograma y en piezas 3D, nunca como degradado decorativo de fondo. El dorado de la página actual se retira.</p>
+      </div>
+
+      <div class="split">
+        <div class="spec">
+          <div class="g"><b>Not made</b><br>to blend in.</div>
+          <div class="spec-meta"><span>Display · Grenze Gotisch</span><span>300 / 500 / 700</span></div>
+        </div>
+        <div class="spec" style="align-content:space-between">
+          <div class="s">Diseño y desarrollo web para marcas, negocios, artistas y creadores independientes.</div>
+          <div class="m">Web design · Development · Creative direction</div>
+          <div class="spec-meta"><span>Texto · Geist &nbsp;·&nbsp; Datos · Geist Mono</span><span>400 / 500 / 600</span></div>
+        </div>
+      </div>
+      <ul class="plain">
+        <li><b style="color:var(--ivory)">Gótica minimalista:</b> Grenze Gotisch es una gótica de trazo condensado con pesos finos. Se usa solo en titulares grandes y el monograma, nunca en párrafos. Alternativa a revisar en la fase 02: un wordmark dibujado a la medida para CVRCVMO, partiendo del monograma 3D existente.</li>
+        <li><b style="color:var(--ivory)">Sans contemporánea:</b> Geist ya es parte de la marca actual; se conserva para dar continuidad. Geist Mono para precios, tiempos, formatos y folios.</li>
+      </ul>
+
+      <div style="display:grid;gap:14px">
+        <h3>Fotografía y video</h3>
+        <div class="frames" aria-label="Encuadres de referencia (esquemas, no fotos reales)">
+          <figure class="frame wide" style="--fx:22%;--fy:24%;margin:0"><div class="screen"></div><figcaption>Proyecto en pantalla · flash directo</figcaption></figure>
+          <figure class="frame tall" style="--fx:68%;--fy:18%;margin:0"><div class="silhouette"></div><figcaption>Retrato · contraluz duro</figcaption></figure>
+          <figure class="frame" style="--fx:50%;--fy:60%;margin:0"><div class="screen" style="transform:rotate(4deg);top:30%"></div><figcaption>Detalle · grano 35 mm</figcaption></figure>
+        </div>
+        <ul class="plain">
+          <li>Flash directo de noche, blanco y negro o color desaturado, grano analógico real (no filtro genérico).</li>
+          <li>Los proyectos web se fotografían en contexto: celulares y pantallas en manos, en la calle, en el local del cliente.</li>
+          <li>Composición editorial: recortes fuertes, sujetos fuera de centro, mucho negro alrededor.</li>
+          <li>Nada de fotos de banco. Mientras no exista la sesión, se usan las piezas reales del portafolio.</li>
+        </ul>
+      </div>
+
+      <div class="split">
+        <div style="display:grid;gap:14px">
+          <h3>Referencias de lenguaje</h3>
+          <ul class="plain">
+            <li>Fotografía callejera de hip-hop de los 80 y 90 (Jamel Shabazz, Ricky Powell): retrato directo y con actitud.</li>
+            <li>Videos musicales de flash y gran angular de finales de los 90: contraste, ritmo y encuadres agresivos.</li>
+            <li>Joyería y moda gótica de lujo, tipo Chrome Hearts: plata, gótica y negro tratados como objeto de valor.</li>
+            <li>Colectivos creativos nacidos del hip-hop, como AWGE: la música como punto de partida para dirección de arte, no como tema.</li>
+            <li>Lookbooks editoriales de moda de autor: páginas con aire, tipografía grande y una sola imagen por pantalla.</li>
+          </ul>
+          <p class="muted">Son referencias de actitud, no de copia. En la fase 02 armo un tablero visual con ejemplos concretos para su revisión.</p>
+        </div>
+        <div style="display:grid;gap:14px">
+          <h3>Movimiento</h3>
+          <ul class="plain">
+            <li>Un solo momento orquestado: la entrada del Hero (titular que aparece por línea y la imagen que se revela con un corte de luz tipo flash).</li>
+            <li>El resto es discreto: imágenes que se descubren al llegar, cursor con vista previa en proyectos (solo escritorio), transiciones de 300–600 ms.</li>
+            <li>Solo <code>transform</code> y <code>opacity</code>; nada que bloquee el scroll. Con “reducir movimiento” todo aparece sin animar.</li>
+            <li>El carrusel 3D actual se reemplaza por una galería editorial: más clara en celular y más ligera.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">Se evita: tarjetas repetidas en cuadrícula, degradados morados o neón, íconos decorativos, emojis, textos largos, sombras suaves de plantilla.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 NAVEGACIÓN ======================= -->
+<section class="block" id="navegacion">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">03 — Navegación</span>
+      <h2>Siete capítulos. Todo lo de hoy cabe.</h2>
+    </div>
+    <div class="body">
+      <p class="lead">Las once secciones actuales se reagrupan en siete. Nada se elimina: cada bloque tiene un lugar nuevo.</p>
+      <div class="map">
+        <div class="row"><span class="n">01</span><span class="t">Hero<small>Inicio</small></span><span class="src">Titular, muestra gratis, ver trabajo, y la franja de confianza: muestra gratis antes de pagar · anticipo 100% reembolsable · primera versión en 24–72 h · cotización por escrito. <code>actual: portada</code></span></div>
+        <div class="row"><span class="n">02</span><span class="t">Selected Work<small>Trabajo</small></span><span class="src">Las 11 piezas actuales, el caso real Hustlers Ambition (con el anuncio 3D), y el Antes y después de Café Marea, señalando cuáles son muestras. <code>actual: 01 Trabajos · 02 Antes y después</code></span></div>
+        <div class="row"><span class="n">03</span><span class="t">Services<small>Servicios</small></span><span class="src">Página web primero y con mayor peso; después video (V.01–V.04), diseño (D.01–D.04) y los tres paquetes. <code>actual: 05 Servicios · 06 Paquetes</code></span></div>
+        <div class="row"><span class="n">04</span><span class="t">Industries<small>Para quién</small></span><span class="src">Cafés y restaurantes, belleza y uñas, boutiques y marcas de ropa, barberías y servicios, más la revisión gratis de Instagram. Propuesta: agregar artistas, músicos y creadores con servicios que ya existen. <code>actual: 04 Para su negocio</code></span></div>
+        <div class="row"><span class="n">05</span><span class="t">The Studio<small>Estudio</small></span><span class="src">Diego Cárcamo, fundador y director creativo; base, atención, idiomas y respuesta en menos de 24 h. <code>actual: 09 Nosotros</code></span></div>
+        <div class="row"><span class="n">06</span><span class="t">Process &amp; Trust<small>Proceso</small></span><span class="src">Los 6 pasos, las 4 garantías, el esquema 50/50, la comparación con agencia tradicional, las 9 preguntas frecuentes y el enlace a términos. <code>actual: 03 Garantía · 07 Por qué · 08 Proceso · 10 Preguntas</code></span></div>
+        <div class="row"><span class="n">07</span><span class="t">Contact<small>Contacto</small></span><span class="src">Formulario que abre WhatsApp con el mensaje escrito, WhatsApp 984 318 2480, Instagram y TikTok @cvrcvmo.mk, forma de pago. <code>actual: 11 Contacto · pie de página</code></span></div>
+      </div>
+
+      <div class="split">
+        <div style="display:grid;gap:14px">
+          <h3>Escritorio</h3>
+          <ul class="plain">
+            <li>Barra superior fija y delgada: wordmark a la izquierda; Trabajo · Servicios · Estudio · Proceso · Contacto; ES / EN; botón “WhatsApp” siempre visible.</li>
+            <li>Industrias se alcanza desde Servicios y con el scroll; así el menú queda en cinco palabras.</li>
+            <li>Indicador de capítulo en la barra (“03 / 07 Servicios”) que cambia al bajar.</li>
+            <li>La barra se oculta al bajar y vuelve al subir, para dejar respirar la imagen.</li>
+          </ul>
+        </div>
+        <div style="display:grid;gap:14px">
+          <h3>Celular</h3>
+          <ul class="plain">
+            <li>Barra con wordmark, “Menú” y el ícono de WhatsApp: el contacto nunca queda a más de un toque.</li>
+            <li>Menú a pantalla completa con los siete capítulos en tipografía grande, más los datos de contacto abajo.</li>
+            <li>El botón flotante de WhatsApp aparece al salir del Hero, como hoy.</li>
+            <li>Zonas táctiles de 44 px mínimo; tablas de precios convertidas en listas legibles a 360 px de ancho.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted">Páginas aparte: <code>terminos/</code> (mismo texto, nuevo diseño). El cotizador <code>cotizacion/</code> y el anuncio <code>ejemplo-3d/</code> se mantienen como están.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 WIREFRAME ======================= -->
+<section class="block" id="wireframe">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">04 — Wireframe de portada</span>
+      <h2>La primera pantalla.</h2>
+    </div>
+    <div class="body">
+      <p class="lead">Composición asimétrica: el titular domina la mitad izquierda, la imagen del proyecto destacado cae desplazada a la derecha y el wordmark gigante funciona como suelo de la pantalla.</p>
+
+      <div class="wf-row">
+        <div class="wf-scroll">
+          <div class="wf desk" role="img" aria-label="Wireframe de escritorio de la portada">
+            <div class="bar">
+              <span class="logo">CVRCVMO</span>
+              <nav><span>Trabajo</span><span>Servicios</span><span>Estudio</span><span>Proceso</span><span>Contacto</span></nav>
+              <span style="display:flex;gap:12px;align-items:center"><span>01 / 07</span><span>ES · EN</span><span class="pill">WhatsApp</span></span>
+            </div>
+            <div class="stage">
+              <span class="eyebrow">Estudio independiente · Playa del Carmen · México</span>
+              <div class="headline">Not made<br>to blend in.</div>
+              <div class="sub">
+                <div class="lines" style="max-width:300px"><i></i><i style="width:80%"></i></div>
+                <span>Diseño y desarrollo web · experiencias digitales · dirección creativa</span>
+                <div class="cta"><span class="btn">Pedir muestra gratis</span><span class="btn ghost">Ver trabajo ↓</span></div>
+              </div>
+              <div class="media"><span>Proyecto destacado<small>video en bucle · 6 s · sin sonido</small></span></div>
+              <div class="ghostmark" aria-hidden="true">CVRCVMO</div>
+            </div>
+            <div class="proof">
+              <span>Muestra gratis antes de pagar</span>
+              <span>Anticipo 100% reembolsable</span>
+              <span>Primera versión 24–72 h</span>
+              <span>Cotización por escrito</span>
+              <span>Scroll ↓</span>
+            </div>
+            <span class="pin" style="left:12px;top:56px">A</span>
+            <span class="pin" style="left:12px;top:44%">B</span>
+            <span class="pin" style="left:44%;bottom:118px">C</span>
+            <span class="pin" style="right:8px;top:56px">D</span>
+            <span class="pin" style="right:8px;top:8px">E</span>
+            <span class="pin" style="left:46%;bottom:12px">F</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="wf-pair">
+        <div class="wf phone" role="img" aria-label="Wireframe de celular de la portada">
+          <div class="bar"><span class="logo">CVRCVMO</span><span style="display:flex;gap:10px"><span>WA</span><span>Menú</span></span></div>
+          <span>Estudio independiente · PDC</span>
+          <div class="headline">Not made to blend in.</div>
+          <div class="media"><span>Proyecto destacado</span></div>
+          <span>Diseño y desarrollo web · dirección creativa</span>
+          <span class="btn">Pedir muestra gratis</span>
+          <span style="color:var(--ivory)">Ver trabajo ↓</span>
+          <div class="proof2"><span>Muestra gratis</span><span>Anticipo reembolsable</span><span>24–72 h</span><span>Cotización escrita</span></div>
+          <span class="fab">WA</span>
+        </div>
+      <ol class="pins">
+        <li><div><b>Contexto en una línea.</b> Quién, qué y dónde, en mono pequeño. Sustituye el párrafo largo actual.</div></li>
+        <li><div><b>Titular protagonista.</b> El lema en gótica a gran escala. En español podría acompañarse de una línea como “Páginas web que no se mezclan con las demás”; la versión final la decide usted (decisión 4).</div></li>
+        <li><div><b>Dos acciones.</b> “Pedir muestra gratis” abre WhatsApp con el mensaje ya escrito (el mismo de hoy). “Ver trabajo” baja a Selected Work.</div></li>
+        <li><div><b>Proyecto destacado.</b> Video corto en bucle, con póster ligero que se muestra primero. Se cambia por un proyecto web real en cuanto exista (decisión 3).</div></li>
+        <li><div><b>WhatsApp siempre visible.</b> En escritorio en la barra; en celular, ícono en la barra y botón flotante después del Hero.</div></li>
+        <li><div><b>Franja de confianza.</b> Las cuatro garantías de la página actual, con las mismas palabras, como cierre de la primera pantalla.</div></li>
+      </ol>
+      </div>
+      <p class="muted">Después del Hero, cada capítulo abre con su nombre en gótica y su número, y alterna composición: imagen a la izquierda o a la derecha, columnas de distinto ancho, nunca la misma cuadrícula dos veces seguidas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 COMERCIAL ======================= -->
+<section class="block" id="comercial">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">05 — Información comercial</span>
+      <h2>Ni un peso inventado.</h2>
+    </div>
+    <div class="body">
+      <p class="lead">Auditoría de la página publicada (<code>index.html</code> y <code>terminos/</code>) y de la tabla interna de tarifas. Esto es lo que la nueva web debe mostrar tal cual.</p>
+
+      <div style="display:grid;gap:14px">
+        <h3>Servicios y precios (MXN)</h3>
+        <div class="tbl">
+          <table>
+            <thead><tr><th scope="col">Servicio</th><th scope="col">Entrega y formato</th><th scope="col" class="r">Hasta 30 nov</th><th scope="col" class="r">Desde 1 dic</th></tr></thead>
+            <tbody class="num">
+              <tr class="group"><td colspan="4">Web · mayor jerarquía en la nueva página</td></tr>
+              <tr class="hi"><th scope="row">W.01 Página web</th><td>Hasta 5 secciones · publicación incluida · dominio propio conectado · 5–7 días</td><td class="r">$2,400</td><td class="r">desde $4,500</td></tr>
+              <tr class="group"><td colspan="4">Video · MP4 1080p</td></tr>
+              <tr><th scope="row">V.01 Video de producto</th><td>10–15 s · vertical u horizontal · 24–48 h</td><td class="r">$325</td><td class="r">desde $590</td></tr>
+              <tr><th scope="row">V.02 Reel de tendencia</th><td>15–25 s · 1080 × 1920 · 48–72 h</td><td class="r">$510</td><td class="r">desde $890</td></tr>
+              <tr><th scope="row">V.03 Video informativo</th><td>40–90 s · 1080 × 1920 · 72 h · español e inglés</td><td class="r">$460</td><td class="r">desde $790</td></tr>
+              <tr><th scope="row">V.04 Logo animado</th><td>3–5 s · fondo transparente · 24 h</td><td class="r">$290</td><td class="r">desde $490</td></tr>
+              <tr class="group"><td colspan="4">Diseño · PNG · SVG</td></tr>
+              <tr><th scope="row">D.01 Diseño de logo</th><td>Logo + símbolo · 2 propuestas · 48 h</td><td class="r">$480</td><td class="r">desde $1,290</td></tr>
+              <tr><th scope="row">D.02 Kit de marca</th><td>Paleta + tipografías + guía · 48 h</td><td class="r">$290</td><td class="r">desde $690</td></tr>
+              <tr><th scope="row">D.03 Carrusel informativo</th><td>6 imágenes · 1080 × 1350 · 48 h</td><td class="r">$255</td><td class="r">desde $450</td></tr>
+              <tr><th scope="row">D.04 Mockup de producto</th><td>24 h</td><td class="r">$120 · 3 por $300</td><td class="r">desde $190 · 3 por $490</td></tr>
+              <tr class="group"><td colspan="4">Paquetes</td></tr>
+              <tr><th scope="row">Lanzamiento</th><td>Logo animado + 1 video de producto + 1 reel de tendencia</td><td class="r">$940</td><td class="r">$1,590 · ahorra $380</td></tr>
+              <tr><th scope="row">Ventas en línea · más pedido</th><td>Video informativo + carrusel de 6 + 3 mockups</td><td class="r">$890</td><td class="r">$1,390 · ahorra $340</td></tr>
+              <tr><th scope="row">Mensual · sin plazo forzoso</th><td>4 videos de producto + 2 reels + calendario de publicación</td><td class="r">$1,600 / mes</td><td class="r">$2,900 / mes · ahorra $1,240</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Se conservan también: “cada proyecto incluye 2 rondas de cambios y archivos finales en alta calidad”, la nota de que los precios “desde” varían según duración y complejidad y la cotización muestra el precio final, y la referencia de agencia tradicional ($8,000–$25,000 al mes, con su fuente).</p>
+      </div>
+
+      <div class="split">
+        <div style="display:grid;gap:14px">
+          <h3>Garantías y condiciones</h3>
+          <ul class="plain">
+            <li>Muestra gratis antes de pagar, con marca de agua.</li>
+            <li>Anticipo 100% reembolsable si la primera versión no corresponde a la cotización; transferencia en máximo 5 días hábiles.</li>
+            <li>A tiempo o con descuento: 10% del saldo si se entrega tarde.</li>
+            <li>Todo es suyo al liquidar: archivos finales sin marca de agua.</li>
+            <li>Pago 50% / 50% por transferencia SPEI, recibo de cada pago, cotización con folio. Sin factura por ahora.</li>
+            <li>Revisión gratis de Instagram o Google: 3 mejoras en menos de 24 h.</li>
+            <li>Términos: once apartados vigentes desde el 22 de noviembre de 2026, en español e inglés.</li>
+          </ul>
+        </div>
+        <div style="display:grid;gap:14px">
+          <h3>Contacto que no puede faltar</h3>
+          <ul class="plain">
+            <li>WhatsApp 984 318 2480, con los cuatro mensajes ya escritos de hoy (muestra, pregunta, marca, revisión) y el formulario que arma el mensaje.</li>
+            <li>Instagram @cvrcvmo.mk · TikTok @cvrcvmo.mk.</li>
+            <li>Términos: “nuestros únicos canales oficiales” y el aviso de seguridad sobre pagos, sin cambios.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:14px">
+        <h3>Cómo se protege</h3>
+        <ol class="phases">
+          <li><span>1</span><div><b>Fuente única.</b> Todo lo de arriba se transcribe a <code>datos/comercial.json</code>, copiado de la página actual, no reescrito.</div></li>
+          <li><span>2</span><div><b>Verificación automática.</b> <code>tools/verificar-comercial.mjs</code> revisa que cada precio, ahorro, tiempo de entrega, garantía y contacto aparezca en la nueva página en español y en inglés. Si falta uno, la entrega no se considera lista.</div></li>
+          <li><span>3</span><div><b>Términos intactos.</b> El texto de <code>terminos/</code> se compara palabra por palabra con el original; solo cambia el diseño.</div></li>
+          <li><span>4</span><div><b>Sin texto nuevo sin permiso.</b> Cualquier frase comercial nueva (por ejemplo, la industria de artistas y músicos) se marca en la revisión para su aprobación.</div></li>
+        </ol>
+      </div>
+
+      <div style="display:grid;gap:14px">
+        <h3>Hallazgos de la auditoría</h3>
+        <ul class="plain">
+          <li><b style="color:var(--ivory)">La promoción −20% termina mañana.</b> La nueva web estará lista después del 1 de diciembre, así que mostrará directamente las tarifas nuevas, sin la franja de promoción. Conservo el mecanismo de fecha por si usted define otra promoción.</li>
+          <li><b style="color:var(--ivory)">Solo existe un servicio web.</b> W.01 Página web es el único producto web publicado. Puedo darle la mayor jerarquía visual, pero no crearé niveles nuevos (landing, tienda en línea, mantenimiento) sin que usted los defina con precio.</li>
+          <li><b style="color:var(--ivory)">No hay proyectos web en el portafolio.</b> Hoy todo el trabajo es video y diseño, más el anuncio 3D interactivo de Hustlers Ambition. Para que la web sea lo principal, Selected Work necesita al menos uno o dos casos web reales.</li>
+          <li><b style="color:var(--ivory)">Falta la foto de Diego.</b> La página espera <code>img/diego.jpg</code> y hoy muestra el monograma. The Studio necesita ese retrato.</li>
+          <li><b style="color:var(--ivory)">Nombre.</b> Todo dice “CVRCVMO Marketing”. Un estudio de web y dirección creativa podría presentarse como “CVRCVMO” o “CVRCVMO Studio”, pero no lo cambio sin su decisión.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 06 DECISIONES ======================= -->
+<section class="block" id="decisiones">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">06 — Decisiones abiertas</span>
+      <h2>Lo que necesito de usted.</h2>
+    </div>
+    <div class="body">
+      <div class="qa">
+        <div><span class="n">1</span><b>Dirección de vista previa</b><span>¿Creo el plan para un repositorio público nuevo (por ejemplo <code>cvrcvmo.studio</code>)? Usted lo crea en GitHub y yo solo subo ahí la página. Mi recomendación: sí.</span></div>
+        <div><span class="n">2</span><b>Nombre de la marca</b><span>¿Se queda “CVRCVMO Marketing” o pasa a “CVRCVMO” / “CVRCVMO Studio”? Los términos y las cotizaciones usan el nombre actual.</span></div>
+        <div><span class="n">3</span><b>Casos web</b><span>¿Qué proyectos web reales podemos mostrar? Opciones: el anuncio 3D de Hustlers Ambition, esta misma web como caso propio, o un boceto web para un negocio que dé permiso.</span></div>
+        <div><span class="n">4</span><b>Idioma de los títulos</b><span>Recomiendo español en todo el contenido (los clientes son de Playa del Carmen) y los nombres en inglés (Selected Work, The Studio) solo como acento tipográfico o en la versión EN.</span></div>
+        <div><span class="n">5</span><b>Artistas y músicos</b><span>¿Agrego ese público a Industrias usando los servicios existentes (página web, logo animado, reel)? Es texto nuevo y necesita su visto bueno.</span></div>
+        <div><span class="n">6</span><b>Fotografía</b><span>¿Hacemos una sesión propia (retrato de Diego y proyectos en contexto) para la fase 04? Mientras tanto uso solo material real del portafolio.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="tag">Not made to blend in.</span>
+    <span class="label">CVRCVMO · Fase 01 · Propuesta para revisión</span>
+  </div>
+</footer>
+
+</body>
+</html>
